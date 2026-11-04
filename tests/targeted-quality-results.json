@@ -1,0 +1,23 @@
+{
+  "method": "Offline native canvas render using the application bitmapScale helper. No PDF bytes altered; no sharpening or generated slide content.",
+  "samples": [
+    {
+      "chapter": 0,
+      "page": 11,
+      "cssWidth": 1000.0000000000001,
+      "previousBitmapWidth": 1001,
+      "highResolutionBitmapWidth": 3001,
+      "height": 1688,
+      "originalTextItems": 84
+    },
+    {
+      "chapter": 8,
+      "page": 3,
+      "cssWidth": 999.9999999999999,
+      "previousBitmapWidth": 1000,
+      "highResolutionBitmapWidth": 3000,
+      "height": 2319,
+      "originalTextItems": 46
+    }
+  ]
+}

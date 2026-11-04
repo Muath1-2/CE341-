@@ -1,0 +1,124 @@
+[
+  {
+    "originalFilename": "0. CE341 WRE Course details .pdf",
+    "file": "materials/chapter-0.pdf",
+    "pages": 31,
+    "sha256": "3412d06b26b9a177c311ab0d9aeaed2c067eb2e94acba52b292093d08d353ab9",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "1. CE 341 WRE - Introduction.pdf",
+    "file": "materials/chapter-1.pdf",
+    "pages": 33,
+    "sha256": "e148f4a63aa5e1f79516b4f55b3fa0952849689ed8ae4573b4f3cc08d2bfc3c0",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "10. CE341 Groundwater B.pdf",
+    "file": "materials/chapter-10.pdf",
+    "pages": 33,
+    "sha256": "65f3e514a990e4627e2992f95262506d1b6c9c4fe9da5f59fcd7e3552548446b",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "2. CE341 Specific Energy.pdf",
+    "file": "materials/chapter-2.pdf",
+    "pages": 33,
+    "sha256": "03bc0c95e9bdf83e5133083f3d1c60f94cf741a410dc463920eff917dd530ceb",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "3. CE341 Uniform Flow-Sultan-sa.pdf",
+    "file": "materials/chapter-3.pdf",
+    "pages": 35,
+    "sha256": "78c32d401d9f45c81d44a8f11bc3bcc1a164b0d25f044e49fc5fb43f65bc484f",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "4. CE341 Gradually Varied Flow-Sultan-sa.pdf",
+    "file": "materials/chapter-4.pdf",
+    "pages": 26,
+    "sha256": "1c4ce929afb723fd59be976029cb8dce3334fc3e2cc92af0a5276efadeaa9691",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "4. CE341 Gradually Varied Flow.pdf",
+    "file": "materials/chapter-4-additional.pdf",
+    "pages": 28,
+    "sha256": "7ce4811d16d88debc0944833481fe1be45074387714a9ddcf63e733f38eb40b1",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "5. CE341Rapidly Varied Flow  Hydraulic Jump (1).pdf",
+    "file": "materials/chapter-5.pdf",
+    "pages": 19,
+    "sha256": "032bd4ce331338b6161dba9a6ad286089cc88a772468ae1b2247149dca978bcf",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [
+      "5. CE341Rapidly Varied Flow  Hydraulic Jump.pdf"
+    ],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "6. CE341 Dimensional Analyis-n.pdf",
+    "file": "materials/chapter-6.pdf",
+    "pages": 42,
+    "sha256": "0c6ae620e7bbd114c67d4517836c581fffd1a96077aede47a665ec25a6749115",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "7. CE341 SWH - Rainfall-1 (1).pdf",
+    "file": "materials/chapter-7.pdf",
+    "pages": 56,
+    "sha256": "2464ab1f2ab3f1ac2df9b015753100bdd20282aca527a0a1d0548ae5ea3273d4",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [
+      "7. CE341 SWH - Rainfall-1.pdf"
+    ],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "8. CE341 SWH Runoff-1 (1).pdf",
+    "file": "materials/chapter-8.pdf",
+    "pages": 20,
+    "sha256": "959d028f097d5753f5f2f658201161317a4dba316e11c5ed9d4488ea5c0fc930",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [
+      "8. CE341 SWH Runoff-1.pdf"
+    ],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "9. CE341 Groundwater A.pdf",
+    "file": "materials/chapter-9.pdf",
+    "pages": 33,
+    "sha256": "34d0fb46930681bd745aaed38d787546ef4e08baf69b28b90332524ae095a26b",
+    "source": "Complete lecture ZIP supplied by student",
+    "duplicateFilenames": [],
+    "review": "Original lecture PDF; cover and page count inspected"
+  },
+  {
+    "originalFilename": "4. CE341 Gradually Varied Flow-Sultan-sa (3).pdf",
+    "file": "materials/chapter-3-alternate.pdf",
+    "pages": 35,
+    "sha256": "cd3d5bb70e7da48acf1771670c7b9c01bc39c481be92de65f8e80799a930b816",
+    "source": "Locally supplied Taibah University CE341 lecture PDF",
+    "review": "Cover visually confirmed: Chapter 3 Uniform Flow, rotated scan, original filename incorrectly says Chapter 4"
+  }
+]

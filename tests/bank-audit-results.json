@@ -1,0 +1,35 @@
+{
+  "total": 50,
+  "exactDuplicatePrompts": 0,
+  "duplicateIDs": 0,
+  "uniqueOptionsChecked": true,
+  "chapterCounts": {
+    "open": {
+      "questions": 10,
+      "conceptual": 5,
+      "numerical": 5
+    },
+    "energy": {
+      "questions": 10,
+      "conceptual": 3,
+      "numerical": 7
+    },
+    "uniform": {
+      "questions": 10,
+      "conceptual": 3,
+      "numerical": 7
+    },
+    "gvf": {
+      "questions": 10,
+      "conceptual": 8,
+      "numerical": 2
+    },
+    "jump": {
+      "questions": 10,
+      "conceptual": 5,
+      "numerical": 5
+    }
+  },
+  "AIProvenanceCount": 30,
+  "reviewMethod": "AI-assisted question and lecture review plus independent formula recomputation; not independent instructor approval."
+}

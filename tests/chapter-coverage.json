@@ -1,0 +1,172 @@
+[
+  {
+    "topic": "open",
+    "source": "materials/chapter-1.pdf",
+    "groups": [
+      {
+        "section": "Beginning: definitions, flow classification and prismatic geometry",
+        "pdfRange": "2\u20139",
+        "questionNumbers": [
+          1,
+          4,
+          6
+        ]
+      },
+      {
+        "section": "Middle: velocity corrections, pressure and continuity",
+        "pdfRange": "11\u201320",
+        "questionNumbers": [
+          2,
+          3,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "section": "Final: energy with losses; momentum and baffle-block application",
+        "pdfRange": "21\u201332",
+        "questionNumbers": [
+          9,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "energy",
+    "source": "materials/chapter-2.pdf",
+    "groups": [
+      {
+        "section": "Beginning: energy head, alternate depths, Froude and specific-energy calculations",
+        "pdfRange": "2\u201311",
+        "questionNumbers": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      {
+        "section": "Middle: rectangular, triangular and trapezoidal critical-flow calculations",
+        "pdfRange": "13\u201320",
+        "questionNumbers": [
+          4,
+          7,
+          8
+        ]
+      },
+      {
+        "section": "Final: limiting hump height and the worked subcritical hump transition",
+        "pdfRange": "21\u201331",
+        "questionNumbers": [
+          9,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "uniform",
+    "source": "materials/chapter-3.pdf",
+    "groups": [
+      {
+        "section": "Beginning: uniform slopes, hydraulic radius and resistance equations",
+        "pdfRange": "4\u201310",
+        "questionNumbers": [
+          1,
+          2,
+          3,
+          7
+        ]
+      },
+      {
+        "section": "Middle: Horton composite roughness, Manning computations and geometry",
+        "pdfRange": "12\u201323",
+        "questionNumbers": [
+          4,
+          5,
+          8
+        ]
+      },
+      {
+        "section": "Final: efficient rectangle and constrained/unconstrained trapezoid analysis",
+        "pdfRange": "25\u201334",
+        "questionNumbers": [
+          6,
+          9,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "gvf",
+    "source": "materials/chapter-4.pdf",
+    "groups": [
+      {
+        "section": "Beginning: GVF assumptions, energy slope and differential equation",
+        "pdfRange": "2\u20138",
+        "questionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "section": "Middle: profile regions, near-critical validity and worked Example 4.1",
+        "pdfRange": "9\u201319",
+        "questionNumbers": [
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "section": "Final: composite profiles and slope-change/jump interpretation",
+        "pdfRange": "20\u201325",
+        "questionNumbers": [
+          9,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "topic": "jump",
+    "source": "materials/chapter-5.pdf",
+    "groups": [
+      {
+        "section": "Beginning: jump formation, momentum, sequent depths and energy loss",
+        "pdfRange": "2\u20138",
+        "questionNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "section": "Middle: Froude classification, empirical length and jump height",
+        "pdfRange": "9\u201313",
+        "questionNumbers": [
+          7,
+          8
+        ]
+      },
+      {
+        "section": "Final: worked applications, downstream flow checks and energy-loss fraction",
+        "pdfRange": "14\u201318",
+        "questionNumbers": [
+          9,
+          10
+        ]
+      }
+    ]
+  }
+]

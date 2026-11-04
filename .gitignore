@@ -1,0 +1,11 @@
+# Local dependencies, generated archives and personal progress exports
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+ce341-progress-backup*.json

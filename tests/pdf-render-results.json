@@ -1,0 +1,83 @@
+{
+  "method": "Offline Node PDF.js legacy renderer + native canvas at 15% scale; not a browser UI test",
+  "files": [
+    {
+      "file": "materials/chapter-0.pdf",
+      "expected": 31,
+      "rendered": 31,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-1.pdf",
+      "expected": 33,
+      "rendered": 33,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-10.pdf",
+      "expected": 33,
+      "rendered": 33,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-2.pdf",
+      "expected": 33,
+      "rendered": 33,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-3.pdf",
+      "expected": 35,
+      "rendered": 35,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-4.pdf",
+      "expected": 26,
+      "rendered": 26,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-4-additional.pdf",
+      "expected": 28,
+      "rendered": 28,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-5.pdf",
+      "expected": 19,
+      "rendered": 19,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-6.pdf",
+      "expected": 42,
+      "rendered": 42,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-7.pdf",
+      "expected": 56,
+      "rendered": 56,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-8.pdf",
+      "expected": 20,
+      "rendered": 20,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-9.pdf",
+      "expected": 33,
+      "rendered": 33,
+      "passed": true
+    },
+    {
+      "file": "materials/chapter-3-alternate.pdf",
+      "expected": 35,
+      "rendered": 35,
+      "passed": true
+    }
+  ]
+}

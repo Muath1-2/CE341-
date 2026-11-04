@@ -1,0 +1,113 @@
+{
+  "method": "HTTP service test of actual PowerShell server on a temporary loopback port; no browser launched or UI inspected",
+  "assets": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "bytes": 9370
+    },
+    {
+      "file": "app.js",
+      "status": 200,
+      "bytes": 21139
+    },
+    {
+      "file": "bank.js",
+      "status": 200,
+      "bytes": 59695
+    },
+    {
+      "file": "styles.css",
+      "status": 200,
+      "bytes": 14546
+    },
+    {
+      "file": "reader.js",
+      "status": 200,
+      "bytes": 8308
+    },
+    {
+      "file": "pdf-tools.js",
+      "status": 200,
+      "bytes": 2877
+    },
+    {
+      "file": "vendor/pdf.min.mjs",
+      "status": 200,
+      "bytes": 430304
+    },
+    {
+      "file": "vendor/pdf.worker.min.mjs",
+      "status": 200,
+      "bytes": 1244253
+    },
+    {
+      "file": "materials/chapter-0.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-1.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-10.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-2.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-3.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-4.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-4-additional.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-5.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-6.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-7.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-8.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-9.pdf",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "file": "materials/chapter-3-alternate.pdf",
+      "status": 200,
+      "method": "HEAD"
+    }
+  ],
+  "missingFile404": true,
+  "unsupportedMethod405": true,
+  "pathTraversal403": true
+}

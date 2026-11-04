@@ -1,0 +1,21 @@
+{
+  "total": 50,
+  "idsAndSourceReferencesPreserved": true,
+  "changedQuestions": {
+    "open-4-r2": [
+      "options"
+    ],
+    "jump-5-r2": [
+      "prompt",
+      "answer",
+      "hint",
+      "explanation",
+      "calculation"
+    ],
+    "jump-10-r3": [
+      "tolerance"
+    ]
+  },
+  "previousJumpLossAnswerStillWithinTolerance": true,
+  "historicalResults": "Stored results remain preserved; old results are not silently regraded."
+}

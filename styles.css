@@ -1,0 +1,138 @@
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#e8eefb;background:#0b1120}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}.layout{display:flex;min-height:100vh}aside{width:245px;background:#101a2d;padding:27px 17px;border-right:1px solid #26344c}aside h2{font-size:21px;margin:0 0 6px}.muted{color:#93a4bf}.logo{padding:8px 12px 34px}.nav{width:100%;text-align:left;background:none;border:0;color:#9fb0ca;padding:14px 16px;border-radius:11px;margin:4px 0}.nav.active,.nav:hover{background:#203252;color:#fff}main{flex:1;padding:36px;max-width:1250px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:15px}h1{font-size:30px;margin:8px 0}h2{font-size:20px}h3{margin-top:0}.tag{font-size:12px;background:#183d46;color:#6de2c3;border-radius:20px;padding:8px 12px}.hero{background:linear-gradient(110deg,#243c71,#173e58);padding:30px;border-radius:20px;margin:24px 0}.hero p{color:#c7d7ef}.primary{background:#65dfc3;color:#092a2b;border:0;border-radius:10px;padding:12px 19px;font-weight:700}.secondary{background:#253752;color:#dce7fa;border:1px solid #40536d;border-radius:10px;padding:11px 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#151f33;border:1px solid #2a3a53;border-radius:16px;padding:21px;margin:8px 0}.stat{font-size:29px;font-weight:800;color:#6ce1c2}.section{margin:28px 0 12px}.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.topic{cursor:pointer}.topic:hover{border-color:#66dec3}.progress{height:7px;background:#30405a;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#64d8bb}.hidden{display:none}.answer{display:block;background:#1d2c44;border:1px solid #40516b;border-radius:10px;padding:13px;margin:9px 0;cursor:pointer}.answer:has(input:checked){border-color:#64dec3;background:#193c43}.answer input{margin-right:10px}.feedback{border-left:3px solid #65dfc3;padding:15px;background:#1b3440;margin:16px 0;line-height:1.65}select,input[type=text]{background:#1b2940;color:white;border:1px solid #41536d;padding:12px;border-radius:9px;max-width:100%}.flex{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.small{font-size:13px}.source{font-size:12px;color:#9aacca}.wide{width:100%}@media(max-width:760px){.layout{display:block}aside{width:100%;padding:12px}.logo{padding:5px}.nav{width:auto;padding:10px;margin:2px}main{padding:18px}.grid,.topics{grid-template-columns:1fr}header{display:block}}
+ .lecture{line-height:1.85}.lecture h3{color:#76e3cc;margin-top:20px}.lecture ul{padding-left:23px}.lecture code{color:#8de7d4}.lecture-frame{width:100%;height:70vh;border:1px solid #40536d;border-radius:12px;background:white} [hidden],.hidden{display:none!important}body{line-height:1.55}main{width:100%;min-width:0}aside{flex-shrink:0}button,a,input,select,summary{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8df1da;outline-offset:4px}button:disabled{opacity:.5;cursor:default}a{color:#7ae6d0}a.secondary{text-decoration:none;display:inline-block}label{line-height:1.7}input[type=number]{background:#1b2940;color:#fff;border:1px solid #59708f;padding:10px;border-radius:9px;width:100px}.status-card{margin-top:40px}.between{justify-content:space-between}.source{line-height:1.8;color:#b2bfd3}.muted{color:#acb9ce}.notice{background:#453825;border:1px solid #e2bc75;border-radius:12px;padding:16px;margin:16px 0}.skip{position:absolute;top:-100px;left:10px;padding:12px;background:#102d33;z-index:100}.skip:focus{top:10px}.viewer-tools{position:sticky;top:0;background:#151f33;padding:10px 0;z-index:2}.pdf-surface{overflow:auto;min-height:200px;max-height:76vh;background:#283347;padding:12px;text-align:center}.pdf-surface canvas{display:block;margin:auto;background:white;max-width:none}.lecture{scroll-margin-top:12px}.question-nav{margin-top:24px}.text-button{border:0;background:none;color:#7ae6d0;padding:4px;text-decoration:underline}.stats-grid{grid-template-columns:repeat(4,1fr)}.wrong{border-left-color:#ffb4b4;background:#3a2837}.correct{border-left-color:#65dfc3}.question-meta{font-size:12px;margin-bottom:12px}.quiz-question{margin:20px 0;border-top:1px solid #40536d;padding-top:24px}.quiz-question h3{line-height:1.6}summary{cursor:pointer;color:#c3e9e1}footer{padding:32px 0 8px}#practiceError{color:#ffb8ad}#saveStatus{color:#a8e7d7}.answer:has(input:disabled){cursor:default}.chapter-number{display:inline-block;color:#7ee2ce;font-size:12px;letter-spacing:.08em;margin-bottom:12px}.chapter-card h3{min-height:54px}.chapter-card .flex{margin-top:16px}#importProgress{max-width:210px;font-size:12px;margin-left:6px}.history{overflow-wrap:anywhere}.hero h1{line-height:1.3}.hero>.tag{display:inline-block}.grid .card{min-width:0}@media(min-width:1100px){aside{position:sticky;top:0;height:100vh}main{padding:36px 42px}}@media(max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.status-card{margin-top:12px}nav{display:flex;flex-wrap:wrap}.nav{flex:1 0 auto}.logo{margin-bottom:10px}.hero{padding:24px}.hero h1{font-size:28px}.lecture{padding:12px}.viewer-tools{position:static}.chapter-card h3{min-height:0}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pdf-surface{padding:4px}header>.tag{display:inline-block;margin-top:12px}}
+
+/* Reading view: uninterrupted slides with a larger, self-contained viewport. */
+.lecture-primary{background:#43dda0;color:#062d20}.lecture-primary:hover{background:#70edb9}
+main.reader-wide{max-width:none;padding:24px}.reading>#libraryItems,.reading>p{display:none}
+.reading .lecture{margin:12px 0;padding:18px}.lecture>h2{margin:0}
+.continuous-pages{position:relative;height:calc(100dvh - 270px);min-height:420px;max-height:none;padding:16px;overscroll-behavior:contain;scrollbar-gutter:stable;background:#222d40;text-align:left;overflow:auto}
+.pdf-page{position:relative;max-width:none;margin:0 auto 24px;contain:layout style;scroll-margin-top:12px}
+.pdf-page-label{color:#c1d3e5;font-size:12px;line-height:24px;padding:4px 0 8px}
+.pdf-slide{position:relative;background:#fff;box-shadow:0 6px 24px #0004;color:#36465a}
+.pdf-slide canvas{position:absolute;inset:0;margin:0!important;display:block}
+.pdf-page-placeholder{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:14px}
+.lecture:fullscreen,.lecture.reader-expanded{background:#101a2d;width:100%;height:100dvh;max-width:none;margin:0;border:0;border-radius:0;padding:16px;display:flex;flex-direction:column;overflow:hidden}
+.lecture:fullscreen::backdrop{background:#101a2d}
+.lecture.reader-expanded{position:fixed;inset:0;z-index:1000}
+.lecture:fullscreen>.continuous-pages,.lecture.reader-expanded>.continuous-pages{flex:1;min-height:0;height:auto}
+.lecture:fullscreen .viewer-tools,.lecture.reader-expanded .viewer-tools{position:static;flex-shrink:0}
+.lecture:fullscreen>p,.lecture.reader-expanded>p{margin:4px 0;font-size:12px}
+.lecture:fullscreen>div:first-child h2,.lecture.reader-expanded>div:first-child h2{font-size:17px;margin:0}
+@media(max-width:760px){main.reader-wide{padding:10px}.reading .lecture{padding:10px}.continuous-pages{height:75dvh;min-height:320px;padding:8px}.viewer-tools{gap:8px}.viewer-tools button,.viewer-tools a{padding:9px 11px;font-size:13px}.lecture:fullscreen,.lecture.reader-expanded{padding:8px}.lecture:fullscreen #lectureSource,.lecture.reader-expanded #lectureSource{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Compact controls and edge-to-edge presentation mode. */
+.reader-heading h2{font-size:18px;line-height:1.3;margin:0 0 4px}.reader-heading{min-width:0}
+.compact-toolbar{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;position:sticky;top:0;height:44px;min-height:44px;padding:4px 6px;background:#152238;border:1px solid #2b3f58;border-radius:10px;z-index:20;line-height:1;overflow:visible}
+.compact-toolbar .reader-icon{display:inline-flex;flex:0 0 32px;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:#d9e9f4;text-decoration:none;cursor:pointer}
+.compact-toolbar .reader-icon:hover,.compact-toolbar .reader-icon:focus-visible{background:#284359;border-color:#496c83;color:#81f1c5}
+.compact-toolbar #pdfFullscreen{background:#1b6953;color:#a8ffe0}.compact-toolbar #closeLecture{margin-left:auto}
+.reader-page-control,.reader-zoom-control{display:inline-flex;align-items:center;flex:0 0 auto;gap:5px;height:32px;line-height:1;padding:0 5px;color:#bdd0e0;border-left:1px solid #344a61}
+.compact-toolbar input#pdfPage{box-sizing:border-box;width:42px;height:28px;padding:3px 4px;border:1px solid #3b526b;border-radius:5px;text-align:center;font-size:12px;line-height:1;background:#101c2d;color:white;appearance:textfield;-moz-appearance:textfield}
+.compact-toolbar input#pdfPage::-webkit-inner-spin-button,.compact-toolbar input#pdfPage::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#pdfCount{font-size:11px;white-space:nowrap;min-width:26px}
+.compact-toolbar select#pdfZoom{height:28px;width:88px;padding:3px 4px;font-size:12px;border:1px solid #3b526b;border-radius:5px;background:#101c2d;color:white;line-height:1}
+.compact-toolbar [data-tooltip]{position:relative}
+.compact-toolbar [data-tooltip]::after{content:attr(data-tooltip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:7px 10px;background:#07111e;border:1px solid #4a6b7d;border-radius:6px;color:#eefcf8;font-size:12px;line-height:1.4;font-weight:400;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;z-index:50;box-shadow:0 3px 14px #0005}
+.compact-toolbar [data-tooltip]:hover::after,.compact-toolbar [data-tooltip]:focus-visible::after,.compact-toolbar label[data-tooltip]:focus-within::after{opacity:1;visibility:visible}
+.compact-toolbar [data-tooltip]:first-child::after{left:0;transform:none}.compact-toolbar #closeLecture::after{left:auto;right:0;transform:none}
+.reader-status{font-size:11px;margin:4px 0}.reader-help{font-size:11px;margin:4px 0}
+#lectureViewer:fullscreen,#lectureViewer.reader-expanded{display:block!important;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0!important;padding:0!important;border:0;border-radius:0;overflow:hidden;background:#101a2d}
+#lectureViewer:fullscreen>.reader-heading,#lectureViewer.reader-expanded>.reader-heading,#lectureViewer:fullscreen>#lectureSource,#lectureViewer.reader-expanded>#lectureSource,#lectureViewer:fullscreen>.reader-status,#lectureViewer.reader-expanded>.reader-status,#lectureViewer:fullscreen>.reader-help,#lectureViewer.reader-expanded>.reader-help{display:none}
+#lectureViewer:fullscreen>.compact-toolbar,#lectureViewer.reader-expanded>.compact-toolbar{position:absolute;top:0;left:0;right:0;width:100%;height:44px;min-height:44px;border:0;border-bottom:1px solid #33465e;border-radius:0;margin:0;padding:4px 8px}
+#lectureViewer:fullscreen>.continuous-pages,#lectureViewer.reader-expanded>.continuous-pages{position:absolute;inset:44px 0 0;width:100%;height:calc(100dvh - 44px);min-height:0;max-height:none;margin:0;padding:4px;scrollbar-gutter:auto;box-sizing:border-box}
+#lectureViewer.is-fullscreen .pdf-page-label{display:none}#lectureViewer.is-fullscreen .pdf-page{margin-bottom:8px}
+@media(max-width:760px){.compact-toolbar{gap:3px;padding:4px}.compact-toolbar .reader-icon{width:28px;flex-basis:28px}.reader-page-control,.reader-zoom-control{gap:3px;padding:0 3px}.reader-page-control>svg,.reader-zoom-control>svg{display:none}.compact-toolbar select#pdfZoom{width:75px}.compact-toolbar input#pdfPage{width:36px}#pdfCount{min-width:24px}.reader-heading h2{font-size:15px}#lectureViewer:fullscreen>.compact-toolbar,#lectureViewer.reader-expanded>.compact-toolbar{padding:4px}}
+
+/* PDF.js text selection layer; Apache-2.0, see vendor/LICENSE-pdfjs.txt. */
+.textLayer{
+  --csstools-color-scheme--light:initial;
+  color-scheme:only light;
+
+  position:absolute;
+  text-align:initial;
+  inset:0;
+  overflow:clip;
+  opacity:1;
+  line-height:1;
+  -webkit-text-size-adjust:none;
+     -moz-text-size-adjust:none;
+          text-size-adjust:none;
+  forced-color-adjust:none;
+  transform-origin:0 0;
+  caret-color:CanvasText;
+  z-index:0;
+}
+
+.textLayer.highlighting{
+    touch-action:none;
+  }
+
+.textLayer :is(span,br){
+    color:transparent;
+    position:absolute;
+    white-space:pre;
+    cursor:text;
+    transform-origin:0% 0%;
+  }
+
+.textLayer{
+  --min-font-size:1;
+  --text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv:calc(1 / var(--min-font-size));
+}
+
+.textLayer  > :not(.markedContent),.textLayer .markedContent span:not(.markedContent){
+    z-index:1;
+
+    --font-height:0;
+    font-size:calc(var(--text-scale-factor) * var(--font-height));
+
+    --scale-x:1;
+    --rotate:0deg;
+    transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+  }
+
+.textLayer .markedContent{
+    display:contents;
+  }
+
+.textLayer span[role="img"]{
+    -webkit-user-select:none;
+       -moz-user-select:none;
+            user-select:none;
+    cursor:default;
+  }
+
+
+.textLayer[data-main-rotation="90"]{transform:rotate(90deg) translateY(-100%)}
+.textLayer[data-main-rotation="180"]{transform:rotate(180deg) translate(-100%,-100%)}
+.textLayer[data-main-rotation="270"]{transform:rotate(270deg) translateX(-100%)}
+.textLayer{z-index:2;user-select:text;-webkit-user-select:text}
+.textLayer ::selection{background:rgba(0,120,215,.35)}
+.textLayer .source-highlight{background:rgba(255,220,0,.5)}
+.selection-actions{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:1005;display:flex;align-items:center;gap:8px;padding:8px;background:#151f33;border:1px solid #40536d;border-radius:10px;box-shadow:0 4px 20px #0005;max-width:94vw;font-size:12px}
+.selection-actions .secondary{white-space:nowrap;font-size:12px;padding:7px 10px;text-decoration:none}
+.source-preview{width:min(1100px,94vw);max-height:92dvh;margin:auto;overflow:auto;color:#e8eefb}
+.source-preview::backdrop{background:#060c18b8}
+.source-preview .preview-surface{overflow:auto;max-height:65dvh;padding:10px;background:#222d40}
+.source-preview .pdf-slide{margin:auto}
+#pdfPage,#pdfCount,.source-preview select{direction:ltr;font-variant-numeric:lining-nums tabular-nums}
+/* Quiz history cards, scoped to the existing dashboard. */
+.quiz-result-card{--quiz-score-color:#65dfc3;border-left:4px solid var(--quiz-score-color);display:grid;gap:16px}
+.quiz-result-card.score-low{--quiz-score-color:#ff9b9b}
+.quiz-result-card.score-medium{--quiz-score-color:#f6c66e}
+.quiz-result-heading,.quiz-result-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.quiz-result-heading h3{margin:0;flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.quiz-result-score{color:var(--quiz-score-color);text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}
+.quiz-result-score strong{display:block;font-size:2.6rem;line-height:1.15}
+.quiz-result-score>span{display:block;font-size:.8rem;margin-top:4px}
+.quiz-result-card .quiz-result-counts{margin:0}
+.quiz-result-card .progress{margin:0}
+.quiz-result-card .progress>span{background:var(--quiz-score-color)}
+/* Compact chapter cards while preserving the existing two-column library. */
+.chapter-card .chapter-number{margin-bottom:0}
+.chapter-card h3{min-height:0;margin:8px 0 12px;line-height:1.4}
+.chapter-card>p{margin:8px 0}
+.chapter-card .flex{margin-top:12px}
+.chapter-card details{margin-top:12px}
+.status-card{padding:14px 16px}
