@@ -85,3 +85,8 @@ Library refinement: smaller title/paragraph gaps in chapter cards; library sourc
 
 
 Current save indicator: the sidebar shows only a compact automatic-save status. Success is shown only after localStorage writes succeed; read/write failures retain their error messages. All 114 automated tests pass, including write-failure recovery and saved-progress reload. Actual browser process restart/visual acceptance remains unverified. Current delivery: CE341_Study_Tutor_Approved_Update.zip. Backup: CE341_Backup_Before_Save_Status_Simplification.zip.
+
+
+## GitHub Pages publishing
+
+Publish the main branch from / (root). The expected website URL after a successful Pages deployment is https://muath1-2.github.io/CE341-/. The root index.html and .nojekyll are included. Check the repository Actions tab for the deployment result.
