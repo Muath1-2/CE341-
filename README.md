@@ -90,3 +90,19 @@ Current save indicator: the sidebar shows only a compact automatic-save status. 
 ## GitHub Pages publishing
 
 Publish the main branch from / (root). The expected website URL after a successful Pages deployment is https://muath1-2.github.io/CE341-/. The root index.html and .nojekyll are included. Check the repository Actions tab for the deployment result.
+
+
+## Windows local launch repair (2026-12-13)
+
+See WINDOWS_LAUNCH_FIX_AR.md for diagnosis, startup commands and verification limits. Browser-launch errors no longer stop the server. Start-local.cmd -NoBrowser serves the site without opening a browser. Default port 8341 and automatic progress persistence are unchanged. Node: 117 passing tests; optional Python launcher: 2 passing tests. No changes uploaded to GitHub.
+
+
+## Local Course Library reading tools — all chapters
+
+All eleven lecture units, including Lesson 0 and Groundwater 9B, now have Key Concepts, Formula Sheet, Common Mistakes and Reading Progress. Quick Check has been removed from the reader. The 50-question bank and practice/quiz system are unchanged. Both alternate PDFs also retain independent reading progress; note references identify the primary original PDF.
+
+Source explanations, units, assumptions, corrected source inconsistencies and verification limits are documented in LIBRARY_STUDY_TOOLS_QA.md. Reading data remains in ce341_reading_v1; study scores remain in ce341_progress_v2. Do not clear site data if you want to preserve progress.
+
+127 Node tests and 2 optional Python launcher tests pass. HTTP/file checks cover 212 runtime assets, including all original PDFs. Real browser/device acceptance and screenshots remain pending because the browser tool blocks the local origin. No GitHub changes were uploaded.
+
+Current local package: CE341_Study_Tutor_All_Chapters_Reading.zip. Refresh an open local tab with Ctrl+F5, or open http://localhost:8341/?edition=all-reading#library .

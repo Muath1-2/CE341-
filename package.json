@@ -1,1 +1,9 @@
-{"name":"ce341-study-tutor","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node --test tests/core.test.mjs tests/workflow.test.mjs tests/package.test.mjs tests/reader.test.mjs tests/targeted.test.mjs tests/coverage.test.mjs"}}
+{
+  "name": "ce341-study-tutor",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs tests/workflow.test.mjs tests/package.test.mjs tests/reader.test.mjs tests/targeted.test.mjs tests/coverage.test.mjs tests/launcher.test.mjs tests/reading-tools.test.mjs"
+  }
+}

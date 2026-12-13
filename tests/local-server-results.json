@@ -4,12 +4,12 @@
     {
       "file": "index.html",
       "status": 200,
-      "bytes": 9370
+      "bytes": 8769
     },
     {
       "file": "app.js",
       "status": 200,
-      "bytes": 21139
+      "bytes": 20939
     },
     {
       "file": "bank.js",
@@ -19,17 +19,17 @@
     {
       "file": "styles.css",
       "status": 200,
-      "bytes": 14546
+      "bytes": 15809
     },
     {
       "file": "reader.js",
       "status": 200,
-      "bytes": 8308
+      "bytes": 8442
     },
     {
       "file": "pdf-tools.js",
       "status": 200,
-      "bytes": 2877
+      "bytes": 2980
     },
     {
       "file": "vendor/pdf.min.mjs",

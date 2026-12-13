@@ -136,3 +136,20 @@ main.reader-wide{max-width:none;padding:24px}.reading>#libraryItems,.reading>p{d
 .chapter-card .flex{margin-top:12px}
 .chapter-card details{margin-top:12px}
 .status-card{padding:14px 16px}
+.reading-layout{min-width:0}
+.reading-layout.has-study-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:16px;align-items:start}
+.reading-support{min-width:0;max-height:calc(100dvh - 270px);overflow:auto;overscroll-behavior:contain;padding:14px;background:#151f33;border:1px solid #40536d;border-radius:12px;line-height:1.6;overflow-wrap:anywhere;scroll-margin-top:64px}
+.reading-support h3{margin:0 0 12px}.reading-support h4{margin:14px 0 6px}
+.reading-support details{border-top:1px solid #40536d;padding:12px 0}.reading-support summary{font-weight:700}
+.reading-support p{margin:8px 0}.reading-support .answer{font-size:14px;padding:10px}
+.reading-support input[type=text]{width:100%;box-sizing:border-box}.reading-support button{margin-top:8px}
+.reading-equation{color:#8de7d4;font-weight:600;white-space:normal}
+.reading-formula{padding-bottom:12px;border-bottom:1px solid #2a3a53}
+.reading-formula:last-child{border-bottom:0}
+#readingToolsLink{height:30px;padding:4px 8px;font-size:12px;white-space:nowrap;flex-shrink:0}
+#lectureViewer.is-fullscreen .reading-layout{flex:1;min-height:0;height:100%;overflow:auto}
+#lectureViewer.is-fullscreen .reading-support{max-height:100%;box-sizing:border-box}
+#lectureViewer.is-fullscreen .reading-layout .continuous-pages{height:100%;min-height:0;max-height:none}
+@media(max-width:1100px){.reading-layout.has-study-tools{grid-template-columns:minmax(0,1fr)}.reading-support{max-height:none}#lectureViewer.is-fullscreen .reading-support{max-height:none}#lectureViewer.is-fullscreen .reading-layout .continuous-pages{height:calc(100dvh - 64px);min-height:240px}}
+@media(max-width:760px){#readingToolsLink{font-size:0;width:28px;padding:0}#readingToolsLink::before{content:'≡';font-size:20px;line-height:1}}
+@media(max-width:420px){.compact-toolbar{gap:2px}.compact-toolbar .reader-icon{width:24px;flex-basis:24px}.reader-page-control,.reader-zoom-control{padding:0 2px}.compact-toolbar select#pdfZoom{width:68px}.compact-toolbar input#pdfPage{width:32px}#pdfCount{min-width:22px}#readingToolsLink{width:24px}}

@@ -1,11 +1,11 @@
 // Continuous PDF reader. Page shells keep their dimensions; only nearby pages
 // hold rendered bitmaps, so long lectures do not allocate every slide at full size.
 import {latinDigits,bitmapScale,selectableText} from './pdf-tools.js';
-export function createContinuousReader({host,pageInput,count,status,title,pdfjs=null,getPixelRatio=()=>window.devicePixelRatio||1}) {
+export function createContinuousReader({host,pageInput,count,status,title,pdfjs=null,getPixelRatio=()=>window.devicePixelRatio||1,onPageChange=()=>{}}) {
   const dom=host.ownerDocument;
   let doc=null,frames=[],observer=null,revision=0,current=1,zoom='fit',rotation=0,quality='normal',pending=new Set(),workerRevision=0;
   const tasks=new Set();
-  function pageStatus(n){current=n;pageInput.value=latinDigits(n);status.textContent=`Page ${latinDigits(n)} of ${latinDigits(doc.numPages)} · Scroll to read the next slide`;}
+  function pageStatus(n){current=n;pageInput.value=latinDigits(n);status.textContent=`Page ${latinDigits(n)} of ${latinDigits(doc.numPages)} · Scroll to read the next slide`;onPageChange(n);}
   function release(frame){
     frame.stamp=(frame.stamp||0)+1;
     frame.task?.cancel();frame.textTask?.cancel();frame.textLayer?.remove();frame.textLayer=null;frame.ready=false;frame.canvas.width=1;frame.canvas.height=1;frame.canvas.hidden=true;frame.message.hidden=false;

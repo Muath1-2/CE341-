@@ -1,6 +1,7 @@
 import {chapters,questions,practiceTopics} from './bank.js';
 import {installSelectionActions,latinDigits} from './pdf-tools.js';
 import {evaluate,statistics,emptyState,validateState,STORAGE_KEY,activeProgress} from './core.js';
+import {createReadingProgress,createReadingTools,hasReadingNotes} from './reading-tools.js';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const titles={home:'Learning Overview',library:'Course Library',practice:'Guided Practice',quiz:'Quiz Mode',dashboard:'Learning Dashboard'};
 let state=emptyState(), page='home', recommended='open', displayedQuiz=null;
@@ -57,7 +58,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.page||b.dataset.go)go(b.dataset.page||b.dataset.go);
   if(b.dataset.study&&practiceTopics.some(c=>c.id===b.dataset.study)){state.practice.topic=b.dataset.study;state.practice.index=0;save();go('practice');}
-  if(b.dataset.lecture)openLecture(b.dataset.lecture,Number(b.dataset.sourcepage)||1,b.dataset.alternate==='true',b.dataset.variant==='additional');
+  if(b.dataset.lecture)openLecture(b.dataset.lecture,b.dataset.sourcepage?Number(b.dataset.sourcepage):null,b.dataset.alternate==='true',b.dataset.variant==='additional');
   if(b.dataset.review){displayedQuiz=state.quizzes.find(q=>q.id===b.dataset.review);go('quiz');$('quizWork').scrollIntoView({behavior:'smooth'});}
   if(b.dataset.resumequiz){displayedQuiz=null;go('quiz');$('quizWork').scrollIntoView({behavior:'smooth'});}
 });
@@ -138,11 +139,13 @@ function renderDashboard(){
 $('studyRecommended').onclick=()=>{state.practice.topic=recommended;state.practice.index=0;save();go('practice');};
 // Original PDFs in a continuous, lazily rendered reading surface.
 let pdfjs,pdfDoc=null,loadTask=null,loadId=0,reader=null,fullscreen=null,pdfRotation=0,fullscreenActive=false,previousZoom='fit';
+const readingProgress=createReadingProgress({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
+const readingTools=createReadingTools({host:$('readingTools'),progress:readingProgress,jump:page=>reader?.jump(page)});
 async function ensureReader(){
   if(reader)return;
   pdfjs ||= await import('./vendor/pdf.min.mjs');
   const {createContinuousReader,createFullscreenController}=await import('./reader.js');
-  reader=createContinuousReader({host:$('pdfPages'),pageInput:$('pdfPage'),count:$('pdfCount'),status:$('pdfStatus'),title:$('lectureTitle'),pdfjs});
+  reader=createContinuousReader({host:$('pdfPages'),pageInput:$('pdfPage'),count:$('pdfCount'),status:$('pdfStatus'),title:$('lectureTitle'),pdfjs,onPageChange:page=>readingTools.page(page)});
   installSelectionActions($('lectureViewer'));
   fullscreen=createFullscreenController({panel:$('lectureViewer'),button:$('pdfFullscreen'),onResize:active=>{
     if(active&&!fullscreenActive){previousZoom=$('pdfZoom').value;$('pdfZoom').value='page';}
@@ -151,7 +154,7 @@ async function ensureReader(){
     clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdfDoc&&page==='library')reader.layout({zoom:$('pdfZoom').value,page:reader.currentPage});},120);
   }});
 }
-async function openLecture(topic,startPage=1,alternate=false,additional=false){
+async function openLecture(topic,startPage=null,alternate=false,additional=false){
   const c=chapters.find(c=>c.id===topic);if(!c)return;go('library');
   const token=++loadId;reader?.close();pdfDoc=null;
   if(loadTask){try{await loadTask.destroy();}catch{}}
@@ -160,6 +163,11 @@ async function openLecture(topic,startPage=1,alternate=false,additional=false){
   $('lectureViewer').hidden=false;$('lectureTitle').textContent=`${c.number===0?'Lesson':'Chapter'} ${c.label}: ${c.name}${alternate||additional?' · Additional supplied version':''}`;
   $('lectureSource').textContent=c.source+(alternate?' · 35-page rotated Uniform Flow scan originally mislabelled as Chapter 4; cover title visually confirmed.':additional?' · Additional original 28-page Gradually Varied Flow PDF.':` · Original ${c.pages}-page PDF`);
   const file=alternate?'materials/chapter-3-alternate.pdf':additional?'materials/chapter-4-additional.pdf':c.file;
+  const pages=alternate?35:additional?28:c.pages;
+  startPage=startPage??readingTools.resume(file,pages);
+  readingTools.open(c,file,pages,!alternate&&!additional);
+  $('readingLayout').classList.toggle('has-study-tools',hasReadingNotes(c.id));
+  $('readingToolsLink').hidden=!(hasReadingNotes(c.id));
   $('pdfDownload').href=$('pdfNative').href=file;$('pdfStatus').textContent='Loading original lecture…';$('pdfCount').textContent='';
   for(const id of ['pdfPage','pdfZoom','pdfRotate','pdfFullscreen'])$(id).disabled=true;
   $('lectureViewer').scrollIntoView({behavior:'smooth',block:'start'});
@@ -172,12 +180,14 @@ async function openLecture(topic,startPage=1,alternate=false,additional=false){
     for(const id of ['pdfPage','pdfZoom','pdfRotate','pdfFullscreen'])$(id).disabled=false;
   }catch(err){if(token===loadId)$('pdfStatus').textContent='Unable to display this PDF. Use Open original or Download PDF. Confirm the local server and materials file are available.';}
 }
+$('readingToolsLink').onclick=()=>{$('readingTools').scrollIntoView({behavior:'smooth',block:'start'});$('readingTools').focus({preventScroll:true});};
 $('pdfPage').onchange=()=>reader?.jump($('pdfPage').value);
 $('pdfPage').oninput=()=>{$('pdfPage').value=latinDigits($('pdfPage').value).replace(/[^0-9]/g,'');};
 $('pdfPage').onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();reader?.jump($('pdfPage').value);}};
 $('pdfZoom').onchange=()=>reader?.layout({zoom:$('pdfZoom').value});
 $('pdfRotate').onclick=()=>{pdfRotation=(pdfRotation+90)%360;reader?.layout({rotation:pdfRotation});};
 $('closeLecture').onclick=()=>{
+  readingTools.close();
   ++loadId;reader?.close();fullscreen?.exit();if(loadTask)loadTask.destroy().catch(()=>{});loadTask=null;pdfDoc=null;
   $('lectureViewer').hidden=true;$('main').classList.remove('reader-wide');$('library').classList.remove('reading');$('libraryItems').scrollIntoView({behavior:'smooth'});
 };

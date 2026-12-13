@@ -16,12 +16,13 @@ class Element {
  focus(){} scrollIntoView(){} click(){} closest(){return this;}
 }
 const memory=new Map();let nodes,clickListener,windowListeners;
-async function boot(){
+async function boot({denyStorage=false}={}){
  nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],new Element(m[1])]));
  const sections=['home','library','practice','quiz','dashboard'].map(id=>nodes.get(id));
  const nav=sections.map(e=>{const b=new Element();b.dataset.page=e.id;return b;});
  globalThis.document={getElementById:id=>{if(!nodes.has(id))nodes.set(id,new Element(id));return nodes.get(id);},querySelectorAll:s=>s==='main>section'?sections:s==='.nav'?nav:[],addEventListener:(name,f)=>{if(name==='click')clickListener=f;},createElement:()=>new Element()};
- globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};
+ Object.defineProperty(globalThis,'localStorage',{configurable:true,writable:true,value:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)}});
+ if(denyStorage)Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw Error('Storage access denied');}});
  globalThis.location={hash:'',protocol:'http:'};globalThis.history={replaceState:(_,__,hash)=>location.hash=hash};
  windowListeners={};globalThis.window={addEventListener(name,f){windowListeners[name]=f;}};globalThis.confirm=()=>true;globalThis.alert=()=>{};
  await import('../app.js?simulation='+crypto.randomUUID());
@@ -95,6 +96,11 @@ test('Application workflows: practice, hints, revisits, quiz, dashboard and relo
 test('Unreadable storage is preserved; no silent overwrite',async()=>{
  memory.clear();memory.set(STORAGE_KEY,'{bad json');await boot();assert.match(el('saveStatus').textContent,/Session only|backup/i);
  click({page:'practice'});answerPractice(0);assert.equal(memory.get(STORAGE_KEY),'{bad json');assert.match(el('saveStatus').textContent,/Session only/);
+});
+test('A browser that denies the localStorage getter can still navigate and study without a startup crash',async()=>{
+ memory.clear();await boot({denyStorage:true});assert.equal(el('heading').textContent,'Learning Overview');assert.match(el('saveStatus').textContent,/Session only/);
+ click({page:'library'});assert.equal(el('library').hidden,false);click({page:'practice'});answerPractice(0);assert.match(el('feedback').innerHTML,/Correct/);assert.equal(el('attempts').textContent,1);
+ await boot();
 });
 test('Compact save status reports successful persistence and genuine write failures accurately',async()=>{
  memory.clear();await boot();assert.doesNotMatch(html,/STUDY STATUS|Local & offline/);assert.equal(el('saveStatus').textContent,'✓ Progress saved automatically');

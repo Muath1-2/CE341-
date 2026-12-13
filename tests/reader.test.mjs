@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createContinuousReader,createFullscreenController} from '../reader.js';
-function fixture(){
+function fixture(options={}){
  let observe;
  const handlers={};const dom={defaultView:{IntersectionObserver:class{constructor(cb){observe=cb;}observe(){}disconnect(){}}},createElement:()=>new El(),addEventListener:(type,cb)=>handlers[type]=cb};
  class El {
@@ -12,10 +12,15 @@ function fixture(){
  const host=new El(),pageInput=new El(),count=new El(),status=new El(),title=new El();title.textContent='Uniform Flow';
  const renders=[];
  const pdf={numPages:35,async getPage(n){return {rotate:0,getViewport:({scale,rotation})=>({width:(rotation%180?600:800)*scale,height:(rotation%180?800:600)*scale}),render(options){renders.push({n,options});return {promise:Promise.resolve(),cancel(){}};}};}};
- const reader=createContinuousReader({host,pageInput,count,status,title,getPixelRatio:()=>2});
+ const reader=createContinuousReader({host,pageInput,count,status,title,getPixelRatio:()=>2,...options});
  return {reader,host,pageInput,count,status,title,pdf,renders,dom,handlers,El,observe:entries=>observe(entries)};
 }
 const settle=async()=>{for(let n=0;n<6;n++)await Promise.resolve();};
+test('Reader page notifications preserve the resumed page through jump, scroll and zoom',async()=>{
+ const pages=[],f=fixture({onPageChange:page=>pages.push(page)});await f.reader.open(f.pdf,{page:17});await settle();assert.equal(pages.at(-1),17);
+ f.reader.jump(28);await settle();assert.equal(pages.at(-1),28);await f.reader.layout({zoom:'page'});assert.equal(pages.at(-1),28);
+ f.host.scrollTop=f.host.children[30].offsetTop;f.host.listeners.scroll();assert.equal(pages.at(-1),31);f.reader.close();
+});
 test('High-quality lectures use finer sampling and release the bitmap when it scrolls away',async()=>{
  const f=fixture();await f.reader.open(f.pdf,{quality:'high'});await settle();const render=f.renders[0];
  assert.equal(render.options.transform[0],4);assert.equal(render.options.canvasContext.imageSmoothingQuality,'high');
