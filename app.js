@@ -1,6 +1,6 @@
 import {chapters,questions,practiceTopics} from './bank.js';
 import {installSelectionActions,latinDigits} from './pdf-tools.js';
-import {evaluate,statistics,emptyState,validateState,STORAGE_KEY,activeProgress} from './core.js';
+import {evaluate,statistics,emptyState,validateState,STORAGE_KEY,activeProgress,latestAttemptProgress} from './core.js';
 import {createReadingProgress,createReadingTools,hasReadingNotes} from './reading-tools.js';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const titles={home:'Learning Overview',library:'Course Library',practice:'Guided Practice',quiz:'Quiz Mode',dashboard:'Learning Dashboard'};
@@ -29,6 +29,15 @@ function normalize(){
   delete state.practice.difficulty;state.practice.bankVersion='r2';
   if(!Number.isInteger(state.practice.index)||state.practice.index<0||state.practice.index>=pool(state.practice.topic).length)state.practice.index=0;
   for(const key of ['drafts','checked','hints']) if(!state.practice[key]||typeof state.practice[key]!=='object')state.practice[key]={};
+  // Give an existing, partially answered practice round a stable ID. Only add
+  // metadata to matching practice records; never change an answer or quiz score.
+  for(const chapter of practiceTopics){
+    const checked=pool(chapter.id).filter(q=>state.practice.checked[q.id]);
+    if(!checked.length||state.practice.rounds[chapter.id])continue;
+    const records=checked.map(q=>[...state.attempts].reverse().find(a=>a.mode==='practice'&&a.questionId===q.id&&a.topic===chapter.id&&a.correct===state.practice.checked[q.id].correct&&a.value===state.practice.checked[q.id].value)).filter(Boolean);
+    const id=records.find(a=>a.roundId)?.roundId||crypto.randomUUID();state.practice.rounds[chapter.id]=id;
+    for(const a of records)if(!a.roundId)a.roundId=id;
+  }
   const d=state.quizDraft;
   if(d){
     const compatible=practiceTopics.some(c=>c.id===d.topic)&&Array.isArray(d.ids)&&d.ids.length>0&&new Set(d.ids).size===d.ids.length&&d.ids.every(id=>questionById(id)?.topic===d.topic)&&d.answers;
@@ -86,13 +95,15 @@ $('practiceForm').onsubmit=e=>{
   const raw=q.type==='choice'?$('answers').querySelector('input:checked')?.value:$('answers').querySelector('input').value;
   const result=evaluate(q,raw);if(!result.valid){$('practiceError').textContent=result.message;return;}
   p.drafts[q.id]=raw;p.checked[q.id]=result;
-  state.attempts.push({id:crypto.randomUUID(),questionId:q.id,topic:q.topic,correct:result.correct,value:result.value,mode:'practice',date:new Date().toISOString()});save();renderPractice();renderDashboard();
+  const roundId=state.practice.rounds[q.topic]??=crypto.randomUUID();
+  state.attempts.push({id:crypto.randomUUID(),questionId:q.id,topic:q.topic,correct:result.correct,value:result.value,mode:'practice',roundId,date:new Date().toISOString()});save();renderPractice();renderDashboard();
 };
 $('showHint').onclick=()=>{const q=pool(state.practice.topic)[state.practice.index];state.practice.hints[q.id]=true;save();$('hint').textContent='Hint: '+q.hint;$('hint').hidden=false;};
 for(const [id,delta] of [['prevQuestion',-1],['nextQuestion',1]])$(id).onclick=()=>{state.practice.index=Math.max(0,Math.min(pool(state.practice.topic).length-1,state.practice.index+delta));save();renderPractice();};
 $('restartPractice').onclick=()=>{
   if(!confirm('Begin a new round for this chapter? Your saved attempt history will be kept.'))return;
   for(const q of pool(state.practice.topic))for(const key of ['drafts','checked','hints'])delete state.practice[key][q.id];
+  state.practice.rounds[state.practice.topic]=crypto.randomUUID();
   state.practice.index=0;state.practice.bankVersion='r2';save();renderPractice();
 };
 function renderQuiz(){
@@ -123,7 +134,7 @@ function submitQuiz(){
 }
 const rate=n=>n===null?'—':`${Math.round(n*100)}%`;
 function renderDashboard(){
-  const active=activeProgress(state.attempts,state.quizzes,questions),s=statistics(active.attempts,practiceTopics);recommended=s.next.id;
+  const active=activeProgress(state.attempts,state.quizzes,questions),s=statistics(latestAttemptProgress(active.attempts),practiceTopics);recommended=s.next.id;
   $('homeAttempts').textContent=$('attempts').textContent=s.total;$('correct').textContent=s.correct;$('incorrect').textContent=s.incorrect;$('accuracy').textContent=$('homeAccuracy').textContent=rate(s.accuracy);
   $('strongest').textContent=s.strong?`${s.strong.name} · ${rate(s.strong.accuracy)} across ${s.strong.total} answers`:'Answer questions to build your baseline.';
   $('weakest').textContent=s.weak?`${s.weak.name} · ${rate(s.weak.accuracy)} across ${s.weak.total} answers`:'No chapter results yet.';

@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/core.test.mjs tests/workflow.test.mjs tests/package.test.mjs tests/reader.test.mjs tests/targeted.test.mjs tests/coverage.test.mjs tests/launcher.test.mjs tests/reading-tools.test.mjs"
+    "test": "node --test tests/core.test.mjs tests/workflow.test.mjs tests/package.test.mjs tests/reader.test.mjs tests/targeted.test.mjs tests/coverage.test.mjs tests/launcher.test.mjs tests/reading-tools.test.mjs tests/latest-attempt.test.mjs"
   }
 }

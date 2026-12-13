@@ -45,7 +45,7 @@ test('Dashboard quiz cards show correct score bands, counts and dates and surviv
   assert.ok(newest.includes(new Date(quiz.date).toLocaleString('en-GB')));assert.ok(newest.includes(`datetime="${quiz.date}"`));
  }
  const prior=structuredClone(saved()),cards=el('quizHistory').innerHTML,topicStats=el('topicStats').innerHTML,recommendation=el('recommendation').textContent;
- await boot();click({page:'dashboard'});assert.deepEqual(saved(),prior);assert.equal(el('quizHistory').innerHTML,cards);assert.equal(el('topicStats').innerHTML,topicStats);assert.equal(el('recommendation').textContent,recommendation);assert.equal(el('attempts').textContent,60);assert.equal(el('correct').textContent,34);
+ await boot();click({page:'dashboard'});assert.deepEqual(saved(),prior);assert.equal(el('quizHistory').innerHTML,cards);assert.equal(el('topicStats').innerHTML,topicStats);assert.equal(el('recommendation').textContent,recommendation);assert.equal(el('attempts').textContent,10);assert.equal(el('correct').textContent,10);
  click({review:saved().quizzes[0].id});assert.match(el('quizWork').innerHTML,/Quiz result: 0 \/ 10/);assert.equal(saved().attempts.length,60);
 });
 test('Backup controls are absent while automatic save and restore remain enabled',async()=>{
@@ -70,8 +70,33 @@ test('Skip-to-content anchor does not change the current section',async()=>{
 });
 const submitPractice=()=>el('practiceForm').onsubmit({preventDefault(){}});
 function answerPractice(value){const input=el('answers').inputs.find(i=>i.type!=='radio'||i.value===String(value));if(input.type==='radio')input.checked=true;else input.value=String(value);el('answers').handlers.input({target:input});submitPractice();}
+test('Latest dashboard attempt replaces practice and quiz totals while retaining history after reload',async()=>{
+ memory.clear();await boot();click({page:'practice'});answerPractice(0);el('nextQuestion').onclick();answerPractice(1);
+ assert.equal(el('attempts').textContent,2);assert.equal(el('correct').textContent,1);
+ const oldRound=saved().practice.rounds.open;el('restartPractice').onclick();assert.notEqual(saved().practice.rounds.open,oldRound);
+ answerPractice(1);assert.equal(el('attempts').textContent,1);assert.equal(el('correct').textContent,0);assert.equal(saved().attempts.length,3);
+ el('practiceTopic').value='energy';el('practiceTopic').onchange();const energy=questions.find(q=>q.topic==='energy');answerPractice(energy.answer);
+ assert.equal(el('attempts').textContent,2);assert.equal(el('correct').textContent,1);
+ for(const allCorrect of [true,false]){
+  click({page:'quiz'});el('quizTopic').value='open';el('startQuiz').onclick();
+  for(const id of saved().quizDraft.ids){const q=questions.find(q=>q.id===id);el('quizForm').oninput({target:{name:id,value:String(allCorrect?q.answer:q.type==='choice'?(q.answer+1)%q.options.length:q.answer+100)}});}
+  el('quizForm').onsubmit({preventDefault(){}});assert.equal(el('attempts').textContent,11);assert.equal(el('correct').textContent,allCorrect?11:1);
+ }
+ assert.equal(saved().quizzes.length,2);assert.equal(saved().attempts.length,24);
+ await boot();click({page:'dashboard'});assert.equal(el('attempts').textContent,11);assert.equal(el('correct').textContent,1);assert.equal(saved().attempts.length,24);
+ click({page:'practice'});el('practiceTopic').value='open';el('practiceTopic').onchange();el('restartPractice').onclick();answerPractice(0);
+ assert.equal(el('attempts').textContent,2);assert.equal(el('correct').textContent,2);assert.equal(saved().attempts.length,25);assert.equal(saved().quizzes.length,2);
+});
+test('An old unfinished practice round receives IDs without losing its checked answers or grades',async()=>{
+ memory.clear();const qs=questions.filter(q=>q.topic==='open').slice(0,2),old=qs.map((q,i)=>({id:'old-'+i,questionId:q.id,topic:q.topic,mode:'practice',correct:true,value:q.answer,date:'2026-12-12T12:00:00Z'}));
+ memory.set(STORAGE_KEY,JSON.stringify({version:2,attempts:old,quizzes:[],practice:{topic:'open',index:1,checked:Object.fromEntries(qs.map(q=>[q.id,{correct:true,value:q.answer}])),drafts:{},hints:{}}}));
+ await boot();assert.equal(el('attempts').textContent,2);const state=saved();assert.ok(state.practice.rounds.open);assert.ok(state.attempts.every(a=>a.roundId===state.practice.rounds.open));
+ assert.deepEqual(state.attempts.map(({roundId,...a})=>a),old);
+ click({page:'practice'});el('nextQuestion').onclick();const q=questions.filter(q=>q.topic==='open')[2];answerPractice(q.answer);assert.equal(el('attempts').textContent,3);assert.equal(el('correct').textContent,3);
+ await boot();assert.equal(el('attempts').textContent,3);assert.equal(saved().attempts.length,3);
+});
 test('Application workflows: practice, hints, revisits, quiz, dashboard and reload',async()=>{
- await boot();assert.equal(el('heading').textContent,'Learning Overview');assert.equal(el('homeAttempts').textContent,0);
+ memory.clear();await boot();assert.equal(el('heading').textContent,'Learning Overview');assert.equal(el('homeAttempts').textContent,0);
  for(const page of ['library','practice','quiz','dashboard','home']){click({page});assert.equal(el(page).hidden,false);assert.equal(el('siteFooter').textContent,['practice','quiz'].includes(page)?'CE341 Study Tutor':'CE341 Study Tutor · Developed by Muath Hamad');}
  click({page:'practice'});submitPractice();assert.match(el('practiceError').textContent,/answer first/);
  el('showHint').onclick();assert.equal(el('hint').hidden,false);

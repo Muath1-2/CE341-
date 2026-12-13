@@ -40,7 +40,7 @@ Footer: CE341 Study Tutor · Developed by Muath Hamad.
 
 ## Saved progress
 
-The localStorage key stays ce341_progress_v2. All retained question IDs are unchanged, so checked answers and attempts from the 30-question edition continue to count. A compatible unfinished six-question quiz expands to all ten questions of that topic and keeps already entered answers. Already completed six-question quizzes retain their original denominator and score; they are not regraded as ten-question quizzes.
+The localStorage key stays ce341_progress_v2. All retained question IDs are unchanged, so checked answers and attempts from the 30-question edition remain available. Dashboard scores now use the latest attempt per chapter, as described below. A compatible unfinished six-question quiz expands to all ten questions of that topic and keeps already entered answers. Already completed six-question quizzes retain their original denominator and score; they are not regraded as ten-question quizzes.
 
 Older incompatible topics/question versions remain preserved in stored/exported progress but are excluded from current dashboard totals. Incompatible unfinished drafts remain archived under archivedQuizDrafts. Private browsing or clearing site data may remove progress.
 
@@ -106,3 +106,12 @@ Source explanations, units, assumptions, corrected source inconsistencies and ve
 127 Node tests and 2 optional Python launcher tests pass. HTTP/file checks cover 212 runtime assets, including all original PDFs. Real browser/device acceptance and screenshots remain pending because the browser tool blocks the local origin. No GitHub changes were uploaded.
 
 Current local package: CE341_Study_Tutor_All_Chapters_Reading.zip. Refresh an open local tab with Ctrl+F5, or open http://localhost:8341/?edition=all-reading#library .
+
+
+## Dashboard: latest attempt per chapter (2026-12-13)
+
+Performance by chapter, summary totals, strongest/weakest topics and recommendations now use the latest answered practice round or submitted quiz for each topic, rather than cumulative history. A new practice round takes effect when its first answer is checked; starting an empty round or an unfinished quiz does not discard the previous displayed result. Each question counts once within a round. Returning to an existing round continues that round's result. Submitted quizzes still appear individually in Saved quiz attempts.
+
+Historical attempts and all quiz results remain saved under ce341_progress_v2. Stable practice-round IDs preserve scores on reload and keep chapters independent. Current old checked answers receive round metadata without changing answers or grades. Older untagged historical practice rounds have no exact saved boundaries; the display groups the latest consecutive non-repeated questions, separating quizzes/modes and repeated questions. New rounds use explicit IDs. Original question data, lecture PDFs and reading progress are unchanged. Backup: CE341_Backup_Before_Latest_Attempt_2026-12-13.zip.
+
+Validation: all 133 Node tests pass, including replacement by a new practice round, latest submitted quiz, topic independence, retained history, legacy partial-round migration and reload. These are automated DOM-contract and data tests; live-browser visual acceptance has not been claimed.
