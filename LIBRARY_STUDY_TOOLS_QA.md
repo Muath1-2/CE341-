@@ -1,19 +1,18 @@
 # Course Library reading additions — reviewed all-chapter edition
 
-Date: 2026-12-13. Local changes only; nothing uploaded to GitHub.
+Date: 2026-12-13. The all-chapter edition was published with user authorization. Latest targeted UI update removes Formula Sheet; Quick Check remains absent.
 
 ## Current scope
 
-All eleven library units (Lesson 0, Chapters 1–8 and Groundwater 9/9B), including their two alternate PDFs, expose four reading tools:
+All eleven library units (Lesson 0, Chapters 1–8 and Groundwater 9/9B), including their two alternate PDFs, expose three reading tools:
 
 - Key Concepts: chapter-specific explanations.
-- Formula Sheet: equations, symbol meanings, units and assumptions/conditions of use.
 - Common Mistakes: topic-specific reasoning and calculation pitfalls.
 - Reading Progress: distinct pages visited, last page, automatic resume and separate state per PDF.
 
-Quick Check has been removed from the reader's UI and runtime code. The original 50-question bank, Guided Practice, Quiz Mode and their saved results are unchanged. No new practice topics or questions were added. The four native expandable section headings remain easy to scan before opening detailed notes. Desktop uses an adjacent panel; iPad/mobile layouts stack it beneath the PDF. The toolbar's Study tools button retains its accessible label and uses a compact icon on narrow screens. Real-device layout acceptance remains pending as explained below.
+Quick Check and Formula Sheet are absent from the reader UI; the reviewed formula data remains unused in the source archive. The original 50-question bank, Guided Practice, Quiz Mode and their saved results are unchanged. No new practice topics or questions were added. The three native expandable section headings remain easy to scan before opening detailed notes. Desktop uses an adjacent panel; iPad/mobile layouts stack it beneath the PDF. The toolbar's Study tools button retains its accessible label and uses a compact icon on narrow screens. Real-device layout acceptance remains pending as explained below.
 
-## Sources and coverage
+## Sources and coverage (review record, including archived formula data)
 
 The canonical lecture PDFs were used as the specification for the educational content. All 361 canonical PDF pages have text extraction available, freshly renewed for the six newly covered units (215 pages). Groundwater A/B contain mostly image-based slides, so every page of those PDFs was reviewed as rendered contact sheets. Selected formula/diagram slides for the other chapters were also inspected; text extraction alone was not treated as evidence for image-only formulas.
 
@@ -64,7 +63,7 @@ The existing ce341_reading_v1 format and saved reading data remain compatible. S
 
 The connected browser tool's saved permission blocks access to http://localhost:8341. This restriction has not been bypassed through another browser surface, CDP or an indirect browser command. User confirmation that the prior additions were visible is useful feedback, but is not represented as our own live browser acceptance. Desktop/iPad/mobile visual layout, real fullscreen/clipboard integration and screenshots still need the local-origin permission to be enabled. No fabricated UI screenshots are supplied.
 
-The local HTTP server serves the new version. Refresh an already-open tab fully (Ctrl+F5); the link /?edition=all-reading#library also forces a fresh document navigation without changing the storage origin. Inspect all four headings in primary and alternate readers before approving a future GitHub deployment.
+The local HTTP server serves the new version. Refresh an already-open tab fully (Ctrl+F5); the link /?edition=all-reading#library also forces a fresh document navigation without changing the storage origin. Inspect all three headings in primary and alternate readers before approving a future GitHub deployment.
 
 Backup: CE341_Backup_Before_All_Chapter_Notes_2026-12-13.zip.
 Delivery: CE341_Study_Tutor_All_Chapters_Reading.zip.

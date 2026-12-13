@@ -99,7 +99,7 @@ See WINDOWS_LAUNCH_FIX_AR.md for diagnosis, startup commands and verification li
 
 ## Local Course Library reading tools — all chapters
 
-All eleven lecture units, including Lesson 0 and Groundwater 9B, now have Key Concepts, Formula Sheet, Common Mistakes and Reading Progress. Quick Check has been removed from the reader. The 50-question bank and practice/quiz system are unchanged. Both alternate PDFs also retain independent reading progress; note references identify the primary original PDF.
+All eleven lecture units, including Lesson 0 and Groundwater 9B, now have Key Concepts, Common Mistakes and Reading Progress. Quick Check and Formula Sheet have been removed from the reader. The 50-question bank and practice/quiz system are unchanged. Both alternate PDFs also retain independent reading progress; note references identify the primary original PDF.
 
 Source explanations, units, assumptions, corrected source inconsistencies and verification limits are documented in LIBRARY_STUDY_TOOLS_QA.md. Reading data remains in ce341_reading_v1; study scores remain in ce341_progress_v2. Do not clear site data if you want to preserve progress.
 

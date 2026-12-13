@@ -42,7 +42,6 @@ export function createReadingTools({host,progress,jump}){
     </details>
     <p class="small muted">Notes based on the original ${esc(label)} lecture.${canonical?'':' You are reading an alternate version; note references below use the primary lecture PDF.'}</p>
     <details><summary>Key Concepts</summary>${notes.concepts.map(([title,body,pages])=>`<h4>${esc(title)}</h4><p>${esc(body)}</p>${refs(pages)}`).join('')}</details>
-    <details><summary>Formula Sheet</summary><p class="small muted">Each formula lists its symbols, unit convention and conditions of use. Keep units consistent.</p>${notes.formulas.map(([title,equation,symbols,use,pages])=>`<section class="reading-formula"><h4>${esc(title)}</h4><p class="reading-equation">${esc(equation)}</p><p><b>Symbols &amp; units:</b> ${esc(symbols)}</p><p><b>Use when:</b> ${esc(use)}</p>${refs(pages)}</section>`).join('')}</details>
     <details><summary>Common Mistakes</summary>${notes.mistakes.map(([title,body,pages])=>`<h4>${esc(title)}</h4><p>${esc(body)}</p>${refs(pages)}`).join('')}</details>`;
    const savedPage=progress.get(file,total).lastPage;
    find('[data-reading-resume]').textContent=`Resume saved page ${savedPage}`;
