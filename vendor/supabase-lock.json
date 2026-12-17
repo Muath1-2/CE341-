@@ -1,0 +1,12 @@
+{
+  "name": "@supabase/supabase-js",
+  "version": "2.120.1",
+  "registry": "https://registry.npmjs.org",
+  "tarballIntegrity": "sha512-l1a9R/CWyEzjoxhEiYOr80RnX2znPHOZBJetxDjOV/CqJx+O0KPLXY9plsahFL7rs0OgNYQB4gOfijDAL7x9QQ==",
+  "file": "vendor/supabase-2.120.1.js",
+  "sha256": "cd6b2c20154d569a06b18f3e73493db0e2d59b2ae44dd8317a046a8613ca5246",
+  "license": "MIT",
+  "moduleFile": "vendor/supabase-2.120.1.mjs",
+  "moduleSHA256": "18c03041fce340096e90083599e3d4ef53723781f9802cc0e633b37d374f57fa",
+  "transform": "Unmodified official browser bundle followed by explicit ESM exports"
+}

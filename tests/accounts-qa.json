@@ -1,5 +1,5 @@
 {
-  "edition": "Local account-enabled server; hosted backend not connected",
+  "edition": "Historical local-account release audit, superseded by hosted-accounts-qa.json",
   "nodeTestsPassed": 300,
   "pythonTestsPassed": 10,
   "pythonAccountHttpTests": 8,

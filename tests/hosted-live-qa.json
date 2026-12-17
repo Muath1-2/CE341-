@@ -1,0 +1,25 @@
+{
+  "kind": "Real HTTPS calls to the configured Supabase project",
+  "projectRef": "abyoyzzynkvpovnsvqzs",
+  "emailConfirmation": false,
+  "qaAccounts": 2,
+  "qaAccountNotice": "Two named CE341 QA accounts created; their credentials are kept only in .private, never in releases. Test progress restored. No verification emails sent.",
+  "checks": 15,
+  "passed": [
+    "Real Supabase health and public client configuration work",
+    "Anonymous users cannot read the deployed progress table",
+    "First disposable QA account signs up/signs in without sending email",
+    "A second distinct QA account gets its own verified identity",
+    "Practice, ten-question quiz and reading page save through the deployed revision RPC",
+    "The second account cannot see the first account snapshot",
+    "The second account saves an independent snapshot",
+    "RLS hides another user even when their id is explicitly requested",
+    "RLS blocks creating progress owned by another user",
+    "A stale saved revision is rejected without altering results",
+    "An old tab cannot save one account using another account session",
+    "Sign-out clears the current session and prevents further progress calls",
+    "Signing in again restores quiz 8/10 and the last lecture page",
+    "Official SDK storage restores the authenticated account and saved progress in a fresh client",
+    "QA-only progress snapshots are restored to their initial values"
+  ]
+}

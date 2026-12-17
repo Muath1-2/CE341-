@@ -35,12 +35,13 @@ export function createAccountStorage({storage,userId,remote,put,onStatus=()=>{},
  };
 }
 
-export async function prepareAccount({dom=document,location=globalThis.location,storage={getItem:key=>globalThis.localStorage.getItem(key),setItem:(key,value)=>globalThis.localStorage.setItem(key,value)},request=globalThis.fetch?.bind(globalThis)}={}){
+export async function prepareAccount({dom=document,location=globalThis.location,storage={getItem:key=>globalThis.localStorage.getItem(key),setItem:(key,value)=>globalThis.localStorage.setItem(key,value)},request=globalThis.fetch?.bind(globalThis),backend=null}={}){
  const el=id=>dom.getElementById(id),button=el('accountButton');if(!button)return null;
  const dialog=el('accountDialog'),status=el('accountMessage'),sync=el('accountSync'),form=el('accountForm');
  const notify=message=>{sync.textContent=message;};
  let available=false,user=null,adapter=null,mode='login',busy=false;
  async function api(path,method='GET',body){
+  if(backend)return backend.api(path,method,body,user?.id);
   const response=await request('/api/'+path,{method,credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-CE341-Request':'1',...(user?{'X-CE341-User':user.id}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
   const data=await response.json();
   if(!response.ok){const error=Error(data.error||'The account service could not complete this request.');error.status=response.status;throw error;}
@@ -58,16 +59,21 @@ export async function prepareAccount({dom=document,location=globalThis.location,
  el('accountClose').onclick=()=>{el('accountPassword').value='';dialog.close();};
  el('accountLoginMode').onclick=()=>setMode('login');el('accountRegisterMode').onclick=()=>setMode('register');
  el('accountCopyGuest').checked=false;
+ if(backend){el('accountNote').textContent='Your practice, quizzes and reading progress sync to your account. This project demonstration does not verify email ownership. Guest progress is kept separately.';el('accountUnavailable').textContent='The account service is unavailable right now. Your guest progress stays saved on this device. Reload to try signing in again.';}
  function guestValues(){const values={};for(const key of KEYS){const raw=storage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(parsed?.version!==(key===KEYS[0]?2:1))throw Error('Guest progress could not be read; the original has been kept.');values[key]=raw;}}return values;}
  form.onsubmit=async event=>{
   event.preventDefault();if(busy)return;busy=true;el('accountSubmit').disabled=true;status.textContent='Please wait…';
+  let signedIn=false;
   try{
    const copy=el('accountCopyGuest').checked?guestValues():null;
    const data=await api('auth/'+(mode==='register'?'register':'login'),'POST',{name:el('accountName').value,email:el('accountEmail').value,password:el('accountPassword').value});
-   user=data.user;el('accountPassword').value='';
+   el('accountPassword').value='';
+   if(data.confirmationRequired){status.textContent=data.message;return;}
+   if(!data.user?.id)throw Error('No signed-in account was returned. Please try again.');
+   user=data.user;signedIn=true;
    if(copy&&Object.keys(copy).length){const progress=await api('progress');if(!Object.keys(progress.values).length)await api('progress','PUT',{revision:progress.revision,values:copy});}
    location.reload();
-  }catch(error){status.textContent=error.message;}
+  }catch(error){status.textContent=error.message;if(signedIn){globalThis.alert?.('You are signed in, but guest progress could not be copied. Your original guest history is preserved. Your account will now open.');location.reload();}}
   finally{busy=false;el('accountSubmit').disabled=false;}
  };
  el('accountLogout').onclick=async()=>{
@@ -83,17 +89,18 @@ export async function prepareAccount({dom=document,location=globalThis.location,
   catch(error){status.textContent=error.message;}
   finally{busy=false;el('accountReload').disabled=false;}
  };
- if(!['localhost','127.0.0.1'].includes(location.hostname)||location.protocol!=='http:'){
+ if(!backend&&(!['localhost','127.0.0.1'].includes(location.hostname)||location.protocol!=='http:')){
   button.textContent='Account';notify('Guest progress · saved on this device');return null;
  }
  try{
   const session=await api('auth/session');available=true;user=session.user;
   if(user){
-   const remote=await api('progress');adapter=createAccountStorage({storage,userId:user.id,remote,put:body=>api('progress','PUT',body),onStatus:notify});
+   const remote=await api('progress');adapter=createAccountStorage({storage,userId:backend?.cacheScope?backend.cacheScope+'_'+user.id:user.id,remote,put:body=>api('progress','PUT',body),onStatus:notify});
    button.textContent='My account';el('accountIdentity').textContent=user.name;
    if(!sync.textContent)notify('Signed in · account progress restored');
    // Other tabs can replace the cookie. Never save one account's state to another.
    dom.addEventListener('visibilitychange',async()=>{if(dom.visibilityState==='visible')try{const session=await api('auth/session');if(session.user?.id!==user.id)location.reload();}catch{notify('Account service is unavailable; your device copy is kept.');}});
+   backend?.subscribe?.(id=>{if(id!==user.id)queueMicrotask(()=>location.reload());});
    return adapter;
   }
   button.textContent='Sign in';notify('Guest progress · saved on this device');

@@ -1,0 +1,26 @@
+{
+  "edition": "Online Supabase accounts with immediate university-demo registration",
+  "nodeTestsPassed": 318,
+  "pythonTestsPassed": 10,
+  "isolatedPostgresChecksPassed": 22,
+  "realSupabaseHttpChecksPassed": 15,
+  "emailOwnershipVerification": false,
+  "ownerSelectedDemoMode": true,
+  "secretOrServiceRoleKeyInFrontend": false,
+  "questionObjectsUnchanged": 150,
+  "originalPdfsUnchanged": 13,
+  "quizQuestionsPerNewAttempt": 10,
+  "sdkVersion": "2.120.1",
+  "sdkSource": "Official npm tarball, SHA-512 integrity verified; pinned local ESM wrapper",
+  "qaAccounts": 2,
+  "qaCredentialsLocation": "Only .private, excluded from publication and ZIP",
+  "testSnapshotsRestored": true,
+  "limitations": [
+    "No university identity or email-ownership verification",
+    "No independent penetration test or full visual physical-device acceptance",
+    "Hosted access JWTs may remain valid until expiry after client sign-out",
+    "Source PDFs and learning question bank remain public",
+    "Learning scores are not authoritative examination records"
+  ],
+  "sdkCspSmoke": "Passed in a browser-like VM with string code generation disabled"
+}

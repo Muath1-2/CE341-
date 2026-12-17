@@ -69,11 +69,14 @@ export function validateState(value) {
   if (!value || value.version!==2 || !Array.isArray(value.attempts) || !Array.isArray(value.quizzes)) throw Error('Unsupported progress format');
   if (!value.attempts.every(a=>a && typeof a.topic==='string' && typeof a.correct==='boolean' && typeof a.date==='string')) throw Error('Invalid saved attempts');
   const object=x=>x!==null && typeof x==='object' && !Array.isArray(x);
+  const answer=x=>x===null||typeof x==='string'||typeof x==='boolean'||(typeof x==='number'&&Number.isFinite(x));
   if(value.quizzes.some(q=>!q || typeof q.id!=='string' || typeof q.topic!=='string' || typeof q.date!=='string' || !Array.isArray(q.results) || !q.results.length || q.results.some(a=>!a || typeof a.questionId!=='string' || typeof a.correct!=='boolean' || !Number.isFinite(a.value))))throw Error('Invalid saved quiz');
   if(value.practice!==undefined && (!object(value.practice) || ['drafts','checked','hints'].some(k=>value.practice[k]!==undefined&&!object(value.practice[k]))))throw Error('Invalid practice progress');
+  if(value.practice?.drafts && Object.values(value.practice.drafts).some(x=>!answer(x)))throw Error('Invalid saved answer');
   if(value.practice?.checked && Object.values(value.practice.checked).some(a=>!object(a)||typeof a.correct!=='boolean'||!Number.isFinite(a.value)))throw Error('Invalid checked answer');
   if(value.practice?.rounds!==undefined&&(!object(value.practice.rounds)||Object.values(value.practice.rounds).some(id=>typeof id!=='string'||!id)))throw Error('Invalid practice rounds');
   if(value.quizDraft!==undefined && value.quizDraft!==null && (!object(value.quizDraft)||typeof value.quizDraft.id!=='string'||typeof value.quizDraft.topic!=='string'||!Array.isArray(value.quizDraft.ids)||!object(value.quizDraft.answers)))throw Error('Invalid unfinished quiz');
+  if(value.quizDraft && Object.values(value.quizDraft.answers).some(x=>!answer(x)))throw Error('Invalid quiz answer');
   const fallback=emptyState();
   return {...fallback,...value,practice:{...fallback.practice,...value.practice,bankVersion:value.practice?.bankVersion||'legacy'}};
 }

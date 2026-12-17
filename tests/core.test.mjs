@@ -4,6 +4,13 @@ import fs from 'node:fs';
 import {chapters,questions,practiceTopics} from '../bank.js';
 import {evaluate,statistics,validateState,emptyState,selectQuizQuestions} from '../core.js';
 import {recomputeExtension} from './new-formulas.mjs';
+test('Saved answer maps accept legacy scalar values but reject objects that could break rendering',()=>{
+ const state=emptyState();state.practice.drafts={a:null,b:'2',c:2,d:false};assert.ok(validateState(state));
+ for(const bad of [{toString:'malformed'},['nested']]){
+  assert.throws(()=>validateState({...state,practice:{...state.practice,drafts:{a:bad}}}));
+  assert.throws(()=>validateState({...state,quizDraft:{id:'q',topic:'open',ids:['open-1-r2'],answers:{'open-1-r2':bad}}}));
+ }
+});
 
 test('Each chapter quiz selects ten unique questions with both types, without changing the bank',()=>{
  const before=JSON.stringify(questions);

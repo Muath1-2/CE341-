@@ -59,3 +59,23 @@ test('Signed-in UI restores an account and flushes progress before signing out',
  a.setItem(key,'results');f.el('accountButton').onclick();assert.equal(f.el('accountIdentity').textContent,user.name+' · '+user.email);
  await f.el('accountLogout').onclick();assert.equal(f.reloads(),1);assert.ok(calls.lastIndexOf('/api/progress')<calls.lastIndexOf('/api/auth/logout'));
 });
+
+test('Hosted signup requiring email confirmation leaves guest progress intact and never opens a false session',async()=>{
+ const f=ui();f.location.protocol='https:';f.location.hostname='muath1-2.github.io';f.storage.setItem(key,'{"version":2}');let writes=0;
+ const backend={api:async(path)=>path==='auth/session'?{user:null}:path==='auth/register'?{user:null,confirmationRequired:true,message:'Check your email'}:(writes++,{})};
+ await prepareAccount({...f,backend});f.el('accountButton').onclick();f.el('accountRegisterMode').onclick();f.el('accountPassword').value='Study-password-341';
+ await f.el('accountForm').onsubmit({preventDefault(){}});assert.equal(f.reloads(),0);assert.equal(f.el('accountPassword').value,'');assert.equal(f.el('accountMessage').textContent,'Check your email');assert.equal(writes,0);assert.equal(f.storage.getItem(key),'{"version":2}');
+});
+
+test('A restored hosted account uses a project-specific cache and server-checked user id',async()=>{
+ const f=ui();f.location.protocol='https:';f.location.hostname='muath1-2.github.io';const calls=[];
+ const backend={cacheScope:'project',api:async(path,method,body,expected)=>{calls.push({path,expected});return path==='auth/session'?{user:{id:'a',name:'Alice',email:'a@example.test'}}:method==='PUT'?{revision:1}:{revision:0,values:{}};}};
+ const adapter=await prepareAccount({...f,backend});assert.equal(adapter.cacheKey,'ce341_account_v1_project_a');adapter.setItem(key,'results');await adapter.flush();assert.equal(calls.at(-1).expected,'a');
+});
+
+test('A failed optional guest copy still opens the authenticated account and keeps the guest history',async()=>{
+ const f=ui();const original='{"version":2}';f.storage.setItem(key,original);
+ const backend={api:async(path)=>path==='auth/session'?{user:null}:path==='auth/login'?{user:{id:'a'}}:Promise.reject(Error('sync unavailable'))};
+ await prepareAccount({...f,backend});f.el('accountCopyGuest').checked=true;await f.el('accountForm').onsubmit({preventDefault(){}});
+ assert.equal(f.reloads(),1);assert.equal(f.storage.getItem(key),original);assert.equal(f.el('accountMessage').textContent,'sync unavailable');
+});

@@ -4,6 +4,14 @@ test('HTML IDs match script references and have no duplicates',()=>{
  const html=read('index.html'),ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
  const runtimeIds=['quizForm','quizError'];
  for(const match of read('app.js').matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(match[1])||runtimeIds.includes(match[1]),'Missing DOM id '+match[1]);
+ for(const match of read('account.js').matchAll(/el\('([^']+)'\)/g))assert.ok(ids.includes(match[1]),'Missing account DOM id '+match[1]);
+});
+
+test('The page restricts executable sources and disables PDF font evaluation while preserving worker/WASM rendering',()=>{
+ const html=read('index.html'),policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];assert.ok(policy);
+ assert.match(policy,/script-src 'self' blob: 'wasm-unsafe-eval'/);assert.doesNotMatch(policy,/script-src[^;]*'unsafe-inline'|script-src[^;]*'unsafe-eval'/);
+ assert.match(policy,/object-src 'none'/);assert.match(policy,/base-uri 'none'/);assert.match(policy,/worker-src 'self' blob:/);assert.match(policy,/https:\/\/abyoyzzynkvpovnsvqzs\.supabase\.co/);
+ assert.match(read('app.js'),/isEvalSupported:false/);assert.match(html,/name="referrer" content="no-referrer"/);
 });
 test('All lecture files are unchanged originals and every supplied unique PDF is catalogued',()=>{
  const m=JSON.parse(read('materials/manifest.json'));assert.equal(m.length,13);assert.equal(m.reduce((sum,p)=>sum+p.pages,0),424);

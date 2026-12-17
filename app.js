@@ -193,7 +193,7 @@ async function openLecture(topic,startPage=null,alternate=false,additional=false
   try{
     await ensureReader();pdfjs ||= await import('./vendor/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.min.mjs',import.meta.url).href;
     if(token!==loadId)return;
-    loadTask=pdfjs.getDocument({url:file,cMapUrl:'vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'vendor/standard_fonts/',wasmUrl:'vendor/wasm/',iccUrl:'vendor/iccs/'});
+    loadTask=pdfjs.getDocument({url:file,isEvalSupported:false,cMapUrl:'vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'vendor/standard_fonts/',wasmUrl:'vendor/wasm/',iccUrl:'vendor/iccs/'});
     const doc=await loadTask.promise;if(token!==loadId)return;pdfDoc=doc;pdfRotation=alternate?90:0;$('pdfZoom').value=fullscreenActive?'page':'fit';
     await reader.open(doc,{page:startPage,rotation:pdfRotation,zoom:$('pdfZoom').value,quality:[0,8].includes(c.number)?'high':'normal'});if(token!==loadId)return;
     for(const id of ['pdfPage','pdfZoom','pdfRotate','pdfFullscreen'])$(id).disabled=false;

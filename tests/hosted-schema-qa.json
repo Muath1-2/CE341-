@@ -1,0 +1,28 @@
+{
+  "engine": "PGlite PostgreSQL (isolated local schema with simulated auth.uid claims; not a live Supabase identity test)",
+  "checks": 22,
+  "passed": [
+    "RLS is enabled and forced",
+    "Anonymous role has no read, insert or save privilege",
+    "Save function runs as its caller with a fixed search path",
+    "Anonymous SELECT is rejected",
+    "Anonymous RPC is rejected",
+    "An authenticated role without a user identity cannot save",
+    "Alice can create only her own progress",
+    "Alice sees only her own user id",
+    "A stale first-write revision cannot overwrite progress",
+    "A correct revision updates atomically",
+    "Bob cannot read Alice progress before making his own row",
+    "Bob can save his independent row",
+    "Filtering for Alice still returns no data to Bob",
+    "Bob cannot insert a row owned by a third student",
+    "Bob cannot reassign his row to another student",
+    "Bob cannot update Alice even with an explicit user id",
+    "Unknown progress keys are rejected",
+    "Invalid stored versions are rejected",
+    "Malformed nested JSON is rejected",
+    "A null revision is rejected",
+    "Authenticated DELETE is denied",
+    "Re-running setup preserves both students and their data"
+  ]
+}
