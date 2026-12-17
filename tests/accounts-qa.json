@@ -1,0 +1,28 @@
+{
+  "edition": "Local account-enabled server; hosted backend not connected",
+  "nodeTestsPassed": 300,
+  "pythonTestsPassed": 10,
+  "pythonAccountHttpTests": 8,
+  "pythonLauncherTests": 2,
+  "bankQuestionsUnchanged": 150,
+  "originalPdfsUnchanged": 13,
+  "newQuizQuestions": 10,
+  "verified": [
+    "Registration, correct/incorrect sign-in, hashed salted passwords",
+    "HttpOnly SameSite=Strict sessions, logout invalidation and expiry",
+    "Independent users, account-switching guard, stale-tab request rejection",
+    "Practice, ten-question quiz and reading progress preserved per account",
+    "Guest data unchanged; optional copying only into an empty account",
+    "Revision conflicts, failed sync and preserved local copies",
+    "Origin/Host validation, login throttling and private-file access denial",
+    "SQLite reopening and local launcher behavior",
+    "Standalone guest edition with all thirteen embedded PDFs"
+  ],
+  "limits": [
+    "No hosted authentication deployment or live-provider acceptance",
+    "No full visual account/browser acceptance",
+    "No independent penetration test, verified-email or password-reset service",
+    "Learning scores are not authoritative tamper-proof assessment records",
+    "Lectures and question sources remain public educational content"
+  ]
+}

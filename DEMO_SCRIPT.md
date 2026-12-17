@@ -41,3 +41,6 @@ This lists the full chapter pool in bank order. Each quiz selects and shuffles t
 12. 1.25 dimensionless (tolerance ±0.00625)
 13. Mobile-boundary channel
 14. -4 kN (tolerance ±0.02)
+
+## Optional local-account demonstration
+Run Start-local.cmd with Python 3.9+ available. Choose Sign in → Create account, enter a demonstration name/email/password and choose whether to copy existing guest progress into an empty account. After sign-in, check a practice answer, submit a ten-question quiz and visit a lecture page. Open My account and Sign out; the guest history stays separate. Sign in again to show restored account results and reading progress. Use a dedicated demo account rather than another student’s details. The Account dialog in standalone HTML or on the current GitHub link explains that hosted sign-in is not yet configured.

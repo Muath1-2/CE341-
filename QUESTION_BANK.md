@@ -19,6 +19,8 @@ Updated 17 December 2026. Exactly **150 questions** in eleven distinct lecture t
 
 ## Drafting labels and source conventions
 
+This document records the complete 150-question bank. Each new quiz uses ten unique questions from its selected chapter, with proportional conceptual/numerical balance and priority for questions omitted from the previous attempt. The selected questions, order and entered answers stay fixed on reload. Guided Practice continues to offer the full chapter pool. Historical quiz scores and valid older unfinished attempts retain their original question counts.
+
 **NEW AI DRAFT** means `newAIDraft=true`: 130 questions carry this provenance label (30 retained earlier drafts plus the 100 new additions). **CORE QUESTION** means an existing item with `newAIDraft=false` (20 items); it does not assert human authorship or instructor approval. Labels are documented here and in the JSON, not shown to students.
 
 References below identify actual original lecture files and PDF page positions starting at 1. Paths are relative to the full project. A lecture-based extension applies the cited concept or equation; it is not attributed as a verbatim instructor question. New numerical tolerances are generally approximately 0.5% of the answer, with exact integer counts requiring exact answers. All retained tolerances are unchanged. Independent human/instructor verification remains pending for every item.

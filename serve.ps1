@@ -1,6 +1,27 @@
 param([ValidateRange(1,65535)][int]$Port = 8341, [switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 $siteRoot = [IO.Path]::GetFullPath($PSScriptRoot)
+# Prefer the account-enabled standard-library server when Python is available.
+$ce341PythonCandidates = @()
+$ce341Python = Get-Command python.exe -ErrorAction SilentlyContinue
+if ($ce341Python -and $ce341Python.Source -notlike '*\WindowsApps\*') { $ce341PythonCandidates += $ce341Python.Source }
+$ce341PyLauncher = Get-Command py.exe -ErrorAction SilentlyContinue
+if ($ce341PyLauncher -and $ce341PyLauncher.Source -notlike '*\WindowsApps\*') { $ce341PythonCandidates += $ce341PyLauncher.Source }
+$ce341BundledPython = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+if (Test-Path -LiteralPath $ce341BundledPython) { $ce341PythonCandidates += $ce341BundledPython }
+if ((Test-Path -LiteralPath (Join-Path $siteRoot 'serve.py')) -and (Test-Path -LiteralPath (Join-Path $siteRoot 'accounts.py'))) {
+ foreach ($ce341Candidate in ($ce341PythonCandidates | Select-Object -Unique)) {
+  try { & $ce341Candidate -c "import sys;sys.exit(0 if sys.version_info >= (3,9) else 1)" 2>$null } catch { continue }
+  if ($LASTEXITCODE -eq 0) {
+   $ce341Args = @((Join-Path $siteRoot 'serve.py'),'--port',[string]$Port)
+   if ($NoBrowser) { $ce341Args += '--no-browser' }
+   & $ce341Candidate @ce341Args
+   exit $LASTEXITCODE
+  }
+ }
+}
+Write-Host 'Running guest edition. Install Python 3.9+ to enable local student accounts.'
+
 $listener = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, $Port)
 try { $listener.Start() } catch {
  $cause=$_.Exception
@@ -43,7 +64,7 @@ try {
     $relative=[Uri]::UnescapeDataString(($parts[1] -split '\?')[0]).TrimStart('/').Replace('/',[IO.Path]::DirectorySeparatorChar)
     if (!$relative) { $relative='index.html' }
     $target=[IO.Path]::GetFullPath([IO.Path]::Combine($siteRoot,$relative))
-    if (!$target.StartsWith($siteRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { $code='403 Forbidden' }
+    if ($relative -match '(^|[\\/])\.' -or $relative.Contains(':') -or !$target.StartsWith($siteRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { $code='403 Forbidden' }
     elseif (!(Test-Path -LiteralPath $target -PathType Leaf)) { $code='404 Not Found' }
     else { $body=[IO.File]::ReadAllBytes($target); $ext=[IO.Path]::GetExtension($target).ToLowerInvariant(); if ($mime.ContainsKey($ext)) { $type=$mime[$ext] } else { $type='application/octet-stream' } }
    }

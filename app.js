@@ -3,22 +3,23 @@ import {installSelectionActions,latinDigits} from './pdf-tools.js';
 import {evaluate,statistics,emptyState,validateState,STORAGE_KEY,activeProgress,latestAttemptProgress,selectQuizQuestions} from './core.js';
 import {createReadingProgress,createReadingTools} from './reading-tools.js';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const studyStorage=globalThis.__CE341AccountStorage||{getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
 const titles={home:'Learning Overview',library:'Course Library',practice:'Guided Practice',quiz:'Quiz Mode',dashboard:'Learning Dashboard'};
 let state=emptyState(), page='home', recommended='open', displayedQuiz=null;
 let progressReadable=true;
 function warn(message){$('saveStatus').textContent=message;$('saveStatus').setAttribute('role','alert');}
 try {
-  const saved=localStorage.getItem(STORAGE_KEY);
+  const saved=studyStorage.getItem(STORAGE_KEY);
   if(saved) state=validateState(JSON.parse(saved));
   else {
-    const old=JSON.parse(localStorage.getItem('ce341_attempts')||'[]');
+    const old=JSON.parse(studyStorage.getItem('ce341_attempts')||'[]');
     if(Array.isArray(old)) state.attempts=old.filter(a=>a&&typeof a.correct==='boolean').map((a,i)=>({...a,id:'legacy-'+i,topic:a.topic==='critical'?'energy':a.topic,mode:'legacy',date:a.date||new Date().toISOString()}));
   }
 } catch {progressReadable=false;warn('Saved progress could not be read. The original data has been left untouched. New work is held in memory for this session.');}
 let writesAllowed=progressReadable;
 function save(){
   if(!writesAllowed){$('saveStatus').textContent='Session only · saved progress could not be read';return;}
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));$('saveStatus').textContent='✓ Progress saved automatically';$('saveStatus').setAttribute('role','status');}
+  try{studyStorage.setItem(STORAGE_KEY,JSON.stringify(state));$('saveStatus').textContent='✓ Progress saved automatically';$('saveStatus').setAttribute('role','status');}
   catch{warn('Progress cannot be saved on this device. New work is held in memory for this session.');}
 }
 const questionById=id=>questions.find(q=>q.id===id);
@@ -153,7 +154,7 @@ function renderDashboard(){
 $('studyRecommended').onclick=()=>{state.practice.topic=recommended;state.practice.index=0;save();go('practice');};
 // Original PDFs in a continuous, lazily rendered reading surface.
 let pdfjs,pdfDoc=null,loadTask=null,loadId=0,reader=null,fullscreen=null,pdfRotation=0,fullscreenActive=false,previousZoom='fit';
-const readingProgress=createReadingProgress({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
+const readingProgress=createReadingProgress(studyStorage);
 const readingTools=createReadingTools({host:$('readingTools'),progress:readingProgress,jump:page=>reader?.jump(page),onVisibilityChange:(visible,available)=>{
   const button=$('readingToolsLink'),label=visible?'Hide study tools':'Show study tools';
   button.hidden=!available;button.textContent=visible?'Hide tools':'Show tools';button.title=label;
@@ -214,6 +215,6 @@ const options=practiceTopics.map(c=>`<option value="${c.id}">${c.label}. ${esc(c
 $('homeTopics').innerHTML=chapters.map(c=>`<div class="card chapter-card"><span class="chapter-number">${c.number===0?'LESSON':'CHAPTER'} ${c.label}</span><h3>${esc(c.name)}</h3><p class="muted">${esc(c.desc)}</p><span class="tag">${c.pages} lecture pages · ${pool(c.id).length?pool(c.id).length+' questions':'Reading only'}</span><div class="flex"><button class="primary lecture-primary" data-lecture="${c.id}">View Lecture →</button>${pool(c.id).length?`<button class="secondary" data-study="${c.id}">Practice chapter →</button>`:''}</div></div>`).join('');
 $('libraryItems').innerHTML=chapters.map(c=>`<div class="card chapter-card"><span class="chapter-number">${c.number===0?'LESSON':'CHAPTER'} ${c.label}</span><h3>${esc(c.name)}</h3><p class="muted">${esc(c.desc)}</p><p class="source">${c.pages} pages</p><div class="flex"><button class="primary" data-lecture="${c.id}">View Lecture →</button>${pool(c.id).length?`<button class="secondary" data-study="${c.id}">Practice →</button>`:''}</div>${c.id==='uniform'?'<details class="small"><summary>Alternate lecture PDF · 35-page scan</summary><p>This 35-page rotated scan has a Uniform Flow cover, although its original filename says Chapter 4. The viewer rotates it for reading; the downloaded original is unchanged.</p><button class="secondary" data-lecture="uniform" data-alternate="true">View alternate PDF</button></details>':''}${c.id==='gvf'?'<details class="small"><summary>Alternate lecture PDF · 28 pages</summary><p>The complete lecture ZIP includes a second, distinct 28-page Gradually Varied Flow PDF. Both originals are preserved.</p><button class="secondary" data-lecture="gvf" data-variant="additional">View 28-page version</button></details>':''}</div>`).join('');
 window.addEventListener('hashchange',()=>{if(location.hash!=='#main')go(location.hash.slice(1));});
-window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY&&e.newValue){try{state=validateState(JSON.parse(e.newValue));normalize();go(page,false);}catch{writesAllowed=false;warn('Another tab saved unreadable progress. New work is held in memory for this session.');}}});
+window.addEventListener('storage',e=>{if(!globalThis.__CE341AccountStorage&&e.key===STORAGE_KEY&&e.newValue){try{state=validateState(JSON.parse(e.newValue));normalize();go(page,false);}catch{writesAllowed=false;warn('Another tab saved unreadable progress. New work is held in memory for this session.');}}});
 if(location.protocol==='file:')warn('Start the local server with Start-local.cmd, then open http://localhost:8341. Direct file opening cannot load module scripts or the PDF viewer reliably.');
 go(location.hash.slice(1)||'home',false);

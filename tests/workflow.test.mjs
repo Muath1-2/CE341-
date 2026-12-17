@@ -4,6 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {questions,practiceTopics} from '../bank.js';
+import {createAccountStorage} from '../account.js';
+import {createReadingProgress} from '../reading-tools.js';
 const count=topic=>questions.filter(q=>q.topic===topic).length;
 const wrong=q=>q.type==='choice'?(q.answer+1)%q.options.length:q.answer+Math.max(100,q.tolerance*2);
 import {STORAGE_KEY} from '../core.js';
@@ -18,7 +20,8 @@ class Element {
  focus(){} scrollIntoView(){} click(){} closest(){return this;}
 }
 const memory=new Map();let nodes,clickListener,windowListeners;
-async function boot({denyStorage=false}={}){
+async function boot({denyStorage=false,accountStorage=null}={}){
+ globalThis.__CE341AccountStorage=accountStorage;
  nodes=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],new Element(m[1])]));
  const sections=['home','library','practice','quiz','dashboard'].map(id=>nodes.get(id));
  const nav=sections.map(e=>{const b=new Element();b.dataset.page=e.id;return b;});
@@ -31,6 +34,22 @@ async function boot({denyStorage=false}={}){
 }
 const el=id=>nodes.get(id), saved=()=>JSON.parse(memory.get(STORAGE_KEY));
 const click=data=>clickListener({target:{closest:()=>({dataset:data})}});
+
+test('Account switching keeps practice, ten-question quiz results and reading progress separate from guests',async()=>{
+ memory.clear();await boot();click({page:'practice'});answerPractice(0);const guest=structuredClone(saved());
+ const disk=new Map(),storage={getItem:k=>disk.get(k)??null,setItem:(k,v)=>disk.set(k,v)};let aRemote={revision:0,values:{}},bRemote={revision:0,values:{}};
+ const alice=()=>createAccountStorage({storage,userId:'alice',remote:aRemote,put:async body=>(aRemote={revision:body.revision+1,values:body.values})});
+ let a=alice();await boot({accountStorage:a});click({page:'practice'});answerPractice(0);el('nextQuestion').onclick();answerPractice(1);
+ click({page:'quiz'});el('quizTopic').value='open';el('startQuiz').onclick();
+ const aState=()=>JSON.parse(a.getItem(STORAGE_KEY));for(const id of aState().quizDraft.ids)el('quizForm').oninput({target:{name:id,value:String(questions.find(q=>q.id===id).answer)}});
+ el('quizForm').onsubmit({preventDefault(){}});createReadingProgress(a).visit('materials/chapter-1.pdf',12,33);await a.flush();assert.equal(aState().attempts.length,12);
+ windowListeners.storage({key:STORAGE_KEY,newValue:JSON.stringify(guest)});assert.equal(el('attempts').textContent,10);assert.equal(aState().attempts.length,12);
+ const b=createAccountStorage({storage,userId:'bob',remote:bRemote,put:async body=>(bRemote={revision:body.revision+1,values:body.values})});
+ await boot({accountStorage:b});assert.equal(el('homeAttempts').textContent,0);click({page:'practice'});answerPractice(1);await b.flush();assert.equal(el('incorrect').textContent,1);
+ a=alice();await boot({accountStorage:a});click({page:'dashboard'});assert.equal(el('attempts').textContent,10);assert.equal(el('correct').textContent,10);assert.match(el('quizHistory').innerHTML,/10\/10/);
+ assert.equal(createReadingProgress(a).get('materials/chapter-1.pdf',33).lastPage,12);await a.flush();
+ await boot();assert.deepEqual(saved(),guest);assert.equal(el('homeAttempts').textContent,1);assert.equal(JSON.parse(bRemote.values[STORAGE_KEY]).attempts.length,1);
+});
 
 test('Ten-question quiz selection and entered answers survive reload; replacement and topic return change the set',async()=>{
  memory.clear();await boot();click({page:'quiz'});el('quizTopic').value='open';el('startQuiz').onclick();
