@@ -1,6 +1,6 @@
 # CE341 Study Tutor — Final Question Bank
 
-Updated 17 December 2026. Exactly **150 questions** in eleven distinct lecture topics. The original 50 are retained unchanged; **100 new AI-drafted lecture-based extensions** have been added. Guided Practice and Quiz Mode use the same question bank.
+Updated 17 December 2026. Exactly **150 questions** in eleven distinct lecture topics. The original 50 are retained unchanged; **100 new AI-drafted lecture-based extensions** have been added. Guided Practice and Quiz Mode use the same question bank. Practice offers every question in its chapter; each new quiz selects 10 varied questions from that chapter, with a changing selection between attempts.
 
 | Lecture | Topic | Retained | New in this update | Multiple choice | Numerical | Total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

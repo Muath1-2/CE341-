@@ -1,6 +1,6 @@
 import {chapters,questions,practiceTopics} from './bank.js';
 import {installSelectionActions,latinDigits} from './pdf-tools.js';
-import {evaluate,statistics,emptyState,validateState,STORAGE_KEY,activeProgress,latestAttemptProgress} from './core.js';
+import {evaluate,statistics,emptyState,validateState,STORAGE_KEY,activeProgress,latestAttemptProgress,selectQuizQuestions} from './core.js';
 import {createReadingProgress,createReadingTools} from './reading-tools.js';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const titles={home:'Learning Overview',library:'Course Library',practice:'Guided Practice',quiz:'Quiz Mode',dashboard:'Learning Dashboard'};
@@ -23,8 +23,8 @@ function save(){
 }
 const questionById=id=>questions.find(q=>q.id===id);
 const pool=topic=>questions.filter(q=>q.topic===topic);
-const quizPool=pool;
 function normalize(){
+  if(!state.quizSelections||typeof state.quizSelections!=='object'||Array.isArray(state.quizSelections))state.quizSelections={};
   if(!practiceTopics.some(c=>c.id===state.practice.topic)){state.practice.topic='open';state.practice.index=0;}
   delete state.practice.difficulty;state.practice.bankVersion='r2';
   if(!Number.isInteger(state.practice.index)||state.practice.index<0||state.practice.index>=pool(state.practice.topic).length)state.practice.index=0;
@@ -42,7 +42,7 @@ function normalize(){
   if(d){
     const compatible=practiceTopics.some(c=>c.id===d.topic)&&Array.isArray(d.ids)&&d.ids.length>0&&new Set(d.ids).size===d.ids.length&&d.ids.every(id=>questionById(id)?.topic===d.topic)&&d.answers;
     if(!compatible){if(!Array.isArray(state.archivedQuizDrafts))state.archivedQuizDrafts=[];state.archivedQuizDrafts.push(d);state.quizDraft=null;}
-    else{if(d.ids.length!==pool(d.topic).length){d.ids=pool(d.topic).map(q=>q.id);}delete d.difficulty;}
+    else{delete d.difficulty;state.quizSelections[d.topic]=[...d.ids];}
   }
   const active=activeProgress(state.attempts,state.quizzes,questions);
   if(displayedQuiz&&!active.quizzes.some(q=>q.id===displayedQuiz.id))displayedQuiz=null;
@@ -109,7 +109,7 @@ $('restartPractice').onclick=()=>{
 function renderQuiz(){
   const d=state.quizDraft;
   if(d&&!displayedQuiz){
-    $('quizTopic').value=d.topic;$('quizNotice').textContent='Your unfinished quiz is saved automatically. Return here to continue.';
+    $('quizTopic').value=d.topic;$('quizNotice').textContent=d.ids.length===10?'Your 10-question quiz is saved automatically. Return here to continue.':`Your saved ${d.ids.length}-question quiz is preserved. New quizzes contain 10 questions; continue this attempt or start a new quiz.`;
     $('quizWork').innerHTML=`<form id="quizForm" class="card"><h2>${esc(chapters.find(c=>c.id===d.topic).name)} · Quiz</h2>${d.ids.map((id,i)=>{const q=questionById(id);return `<div class="quiz-question"><h3>${i+1}. ${esc(q.prompt)}</h3>${inputs(q,q.id,d.answers[q.id])}</div>`;}).join('')}<p id="quizError" role="alert"></p><button class="primary">Submit all answers</button></form>`;
     $('quizForm').oninput=e=>{if(d.ids.includes(e.target.name)){d.answers[e.target.name]=e.target.value;save();}};
     $('quizForm').onsubmit=e=>{e.preventDefault();submitQuiz();};return;
@@ -123,7 +123,10 @@ function renderQuiz(){
 }
 $('startQuiz').onclick=()=>{
   if(state.quizDraft&&!confirm('Replace your unfinished quiz? Submitted attempts will be kept.'))return;
-  const topic=$('quizTopic').value;if(!practiceTopics.some(c=>c.id===topic))return;state.quizDraft={id:crypto.randomUUID(),topic,ids:quizPool(topic).map(q=>q.id),answers:{}};displayedQuiz=null;save();renderQuiz();
+  const topic=$('quizTopic').value;if(!practiceTopics.some(c=>c.id===topic))return;
+  const previous=Array.isArray(state.quizSelections[topic])?state.quizSelections[topic]:[...state.quizzes].reverse().find(q=>q.topic===topic)?.results.map(a=>a.questionId)||[];
+  const ids=selectQuizQuestions(pool(topic),previous).map(q=>q.id);state.quizSelections[topic]=[...ids];
+  state.quizDraft={id:crypto.randomUUID(),topic,ids,answers:{}};displayedQuiz=null;save();renderQuiz();
 };
 function submitQuiz(){
   const d=state.quizDraft;if(!d)return;

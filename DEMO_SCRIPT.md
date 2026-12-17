@@ -1,7 +1,7 @@
 # CE341 Study Tutor — simple English demonstration (5–7 minutes)
 
 ## Prepare
-Use the published URL, the Windows local server, or the self-contained HTML preview. Use a dedicated normal browser profile for a clean demonstration. If answers are already checked, start a new practice round; previous history remains. Rehearse the 14-question quiz beforehand. Do not clear another student's stored data. There is no visible export/restore control.
+Use the published URL, the Windows local server, or the self-contained HTML preview. Use a dedicated normal browser profile for a clean demonstration. If answers are already checked, start a new practice round; previous history remains. Rehearse a randomized 10-question quiz beforehand. Do not clear another student's stored data. There is no visible export/restore control.
 
 ## 0:00–0:35 — Overview
 “This is CE341 Study Tutor for Water Resources at Taibah University. It has the original lectures and 150 questions. All eleven topics now support practice and quizzes.”
@@ -13,12 +13,12 @@ Open Chapter 3, Uniform Flow, and show its original 35-page PDF. Scroll continuo
 Select Chapter 1, Introduction to Open Channel Flow. At the first question choose “A free surface exposed to atmospheric pressure” and check it. At the second question show the hint, intentionally select the equal-area distractor and check it. Explain why Q is conserved while area/velocity may change. At question 3 enter 6 m³/s and show the Q = AV calculation, units and tolerance. Use Previous/Next to show that checked answers remain saved.
 
 ## 2:45–4:35 — Quiz Mode
-Point out that the topic selector includes Lesson 0, Chapters 1–8 and Groundwater 9/9B. Select Chapter 1 and begin its 14-question quiz. No hints or correct answers appear during assessment. Complete and submit the quiz to show its score and explanations. Use the rehearsal key below, not a claim that answers were independently approved by the instructor.
+Point out that the topic selector includes Lesson 0, Chapters 1–8 and Groundwater 9/9B. Select Chapter 1 and begin its 10-question quiz. Point out that it mixes question types and a new attempt changes the selection. No hints or correct answers appear during assessment. Complete and submit the quiz to show its score and explanations. Use the rehearsal key below, not a claim that answers were independently approved by the instructor.
 
 ## 4:35–5:35 — Dashboard
 “Each chapter now shows its latest answered practice round or submitted quiz. Earlier quiz attempts are still available below. The recommendation uses these latest topic results.”
 
-If the only work is the Chapter 1 practice above followed by a 14/14 Chapter 1 quiz, the dashboard latest Chapter 1 result is 14 correct and 0 incorrect at 100%, rather than adding the earlier three practice answers. Show a saved quiz review and the recommended next topic. Results for other chapters, if present, also contribute to the summary.
+If the only work is the Chapter 1 practice above followed by a 10/10 Chapter 1 quiz, the dashboard latest Chapter 1 result is 10 correct and 0 incorrect at 100%, rather than adding the earlier three practice answers. Show a saved quiz review and the recommended next topic. Results for other chapters, if present, also contribute to the summary.
 
 ## 5:35–6:25 — Reopen and conclude
 Record the dashboard values. Close and reopen the same browser profile at the same website origin (leave or restart the local server if using localhost). Show that saved quiz history and current topic results remain. Present this as an actual test only after doing it.
@@ -26,6 +26,7 @@ Record the dashboard values. Close and reopen the same browser profile at the sa
 “AI assisted development and question drafting. The submitted question bank records all sources and AI labels. Calculations were checked automatically, and independent instructor review remains pending.”
 
 ## Chapter 1 rehearsal key (current option text / numerical value)
+This lists the full chapter pool in bank order. Each quiz selects and shuffles ten of these; match the question wording rather than its position.
 1. A free surface exposed to atmospheric pressure
 2. Q₁ = Q₂
 3. 6 m³/s (tolerance ±0.01)

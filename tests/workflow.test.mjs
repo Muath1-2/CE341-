@@ -31,9 +31,32 @@ async function boot({denyStorage=false}={}){
 }
 const el=id=>nodes.get(id), saved=()=>JSON.parse(memory.get(STORAGE_KEY));
 const click=data=>clickListener({target:{closest:()=>({dataset:data})}});
+
+test('Ten-question quiz selection and entered answers survive reload; replacement and topic return change the set',async()=>{
+ memory.clear();await boot();click({page:'quiz'});el('quizTopic').value='open';el('startQuiz').onclick();
+ const first=structuredClone(saved().quizDraft);assert.equal(first.ids.length,10);
+ el('quizForm').oninput({target:{name:first.ids[0],value:'1'}});await boot();click({page:'quiz'});
+ assert.deepEqual(saved().quizDraft.ids,first.ids);assert.equal(saved().quizDraft.answers[first.ids[0]],'1');
+ assert.match(el('quizNotice').textContent,/10-question quiz/);assert.doesNotMatch(el('quizWork').innerHTML,/Correct answer:|Show hint/);
+ const prior=structuredClone(saved());globalThis.confirm=()=>false;el('startQuiz').onclick();assert.deepEqual(saved(),prior);
+ globalThis.confirm=()=>true;el('startQuiz').onclick();const second=saved().quizDraft.ids;
+ assert.equal(second.length,10);assert.notDeepEqual([...second].sort(),[...first.ids].sort());assert.deepEqual(saved().quizDraft.answers,{});
+ el('quizTopic').value='energy';el('startQuiz').onclick();el('quizTopic').value='open';el('startQuiz').onclick();
+ assert.notDeepEqual([...saved().quizDraft.ids].sort(),[...second].sort());assert.equal(saved().attempts.length,0);assert.equal(saved().quizzes.length,0);
+});
+
+test('A saved fourteen-question draft and historical score stay intact while its replacement contains ten',async()=>{
+ memory.clear();const list=questions.filter(q=>q.topic==='open'),results=list.map(q=>({questionId:q.id,topic:q.topic,correct:true,value:q.answer}));
+ const draft={id:'old-fourteen',topic:'open',ids:list.map(q=>q.id),answers:Object.fromEntries(list.map(q=>[q.id,String(q.answer)]))};
+ const quiz={id:'completed-fourteen',topic:'open',date:'2026-12-17T06:00:00Z',results};
+ memory.set(STORAGE_KEY,JSON.stringify({version:2,attempts:[],quizzes:[quiz],practice:{topic:'open'},quizDraft:draft}));
+ await boot();click({page:'quiz'});assert.deepEqual(saved().quizDraft,draft);assert.match(el('quizNotice').textContent,/saved 14-question quiz is preserved/);
+ el('startQuiz').onclick();assert.equal(saved().quizDraft.ids.length,10);assert.deepEqual(saved().quizzes,[quiz]);
+ click({page:'dashboard'});assert.match(el('quizHistory').innerHTML,/14\/14 correct/);await boot();assert.equal(saved().quizDraft.ids.length,10);assert.deepEqual(saved().quizzes,[quiz]);
+});
 test('Dashboard quiz cards show correct score bands, counts and dates and survive application reload',async()=>{
- memory.clear();await boot();const n=count('open');
- const cases=[[0,'low'],[6,'low'],[7,'medium'],[11,'medium'],[12,'high'],[n,'high']];
+ memory.clear();await boot();const n=10;
+ const cases=[[0,'low'],[4,'low'],[5,'medium'],[7,'medium'],[8,'high'],[n,'high']];
  for(const [correct,band] of cases){
   click({page:'quiz'});el('quizTopic').value='open';el('startQuiz').onclick();
   for(const [i,id] of saved().quizDraft.ids.entries()){const q=questions.find(q=>q.id===id);el('quizForm').oninput({target:{name:id,value:String(i<correct?q.answer:wrong(q))}});}
@@ -60,10 +83,10 @@ test('Saved quiz review preserves an unfinished quiz and allows returning to its
  el('quizForm').onsubmit({preventDefault(){}});const completed=saved().quizzes[0];
  el('quizTopic').value='energy';el('startQuiz').onclick();const first=saved().quizDraft.ids[0];el('quizForm').oninput({target:{name:first,value:'1'}});
  const unfinished=structuredClone(saved().quizDraft);click({page:'dashboard'});click({review:completed.id});
- assert.match(el('quizWork').innerHTML,/Quiz result: 14 \/ 14/);assert.doesNotMatch(el('quizWork').innerHTML,/id="quizForm"/);assert.deepEqual(saved().quizDraft,unfinished);
+ assert.match(el('quizWork').innerHTML,/Quiz result: 10 \/ 10/);assert.doesNotMatch(el('quizWork').innerHTML,/id="quizForm"/);assert.deepEqual(saved().quizDraft,unfinished);
  assert.match(el('quizNotice').innerHTML,/Resume unfinished quiz/);click({resumequiz:'true'});
- assert.match(el('quizWork').innerHTML,/id="quizForm"/);assert.ok(el('quizWork').inputs.some(i=>i.name===first&&i.value==='1'&&i.checked));assert.deepEqual(saved().quizDraft,unfinished);
- await boot();click({page:'quiz'});assert.match(el('quizWork').innerHTML,/id="quizForm"/);assert.deepEqual(saved().quizDraft,unfinished);assert.equal(saved().attempts.length,count('open'));
+ assert.match(el('quizWork').innerHTML,/id="quizForm"/);assert.ok(el('quizWork').inputs.some(i=>i.name===first&&i.value==='1'&&(i.type!=='radio'||i.checked)));assert.deepEqual(saved().quizDraft,unfinished);
+ await boot();click({page:'quiz'});assert.match(el('quizWork').innerHTML,/id="quizForm"/);assert.deepEqual(saved().quizDraft,unfinished);assert.equal(saved().attempts.length,10);
 });
 test('Skip-to-content anchor does not change the current section',async()=>{
  memory.clear();await boot();click({page:'practice'});location.hash='#main';windowListeners.hashchange();assert.equal(el('practice').hidden,false);assert.equal(el('heading').textContent,'Guided Practice');
@@ -71,7 +94,7 @@ test('Skip-to-content anchor does not change the current section',async()=>{
 const submitPractice=()=>el('practiceForm').onsubmit({preventDefault(){}});
 function answerPractice(value){const input=el('answers').inputs.find(i=>i.type!=='radio'||i.value===String(value));if(input.type==='radio')input.checked=true;else input.value=String(value);el('answers').handlers.input({target:input});submitPractice();}
 test('Latest dashboard attempt replaces practice and quiz totals while retaining history after reload',async()=>{
- memory.clear();await boot();click({page:'practice'});answerPractice(0);el('nextQuestion').onclick();answerPractice(1);const n=count('open');
+ memory.clear();await boot();click({page:'practice'});answerPractice(0);el('nextQuestion').onclick();answerPractice(1);const n=10;
  assert.equal(el('attempts').textContent,2);assert.equal(el('correct').textContent,1);
  const oldRound=saved().practice.rounds.open;el('restartPractice').onclick();assert.notEqual(saved().practice.rounds.open,oldRound);
  answerPractice(1);assert.equal(el('attempts').textContent,1);assert.equal(el('correct').textContent,0);assert.equal(saved().attempts.length,3);
@@ -110,14 +133,14 @@ test('Application workflows: practice, hints, revisits, quiz, dashboard and relo
  click({page:'dashboard'});assert.equal(el('attempts').textContent,3);assert.equal(el('incorrect').textContent,1);assert.equal(el('accuracy').textContent,'67%');assert.match(el('recommendation').textContent,/Introduction/);
  click({page:'quiz'});el('quizTopic').value='uniform';el('startQuiz').onclick();el('quizForm').onsubmit({preventDefault(){}});assert.match(el('quizError').textContent,/Complete all answers/);assert.equal(saved().quizzes.length,0);
  const draft=saved().quizDraft;const first=draft.ids[0];el('quizForm').oninput({target:{name:first,value:'0'}});
- await boot();assert.ok(saved().quizDraft);click({page:'quiz'});assert.match(el('quizWork').innerHTML,/uniform-1/);
+ await boot();assert.ok(saved().quizDraft);click({page:'quiz'});assert.deepEqual(saved().quizDraft.ids,draft.ids);assert.equal(saved().quizDraft.answers[first],'0');
  const ids=saved().quizDraft.ids;
- for(const [i,id] of ids.entries()){const q=questions.find(q=>q.id===id);el('quizForm').oninput({target:{name:id,value:String(i===0?(q.answer+1)%q.options.length:q.answer)}});}
- el('quizForm').onsubmit({preventDefault(){}});assert.match(el('quizWork').innerHTML,/13 \/ 14 \(93%\)/);assert.equal(saved().attempts.length,17);assert.equal(saved().quizzes.length,1);assert.equal(saved().quizDraft,null);
- click({page:'dashboard'});assert.equal(el('correct').textContent,15);assert.equal(el('incorrect').textContent,2);assert.equal(el('accuracy').textContent,'88%');assert.match(el('quizHistory').innerHTML,/13\/14/);
- const quizId=saved().quizzes[0].id;click({review:quizId});assert.match(el('quizWork').innerHTML,/13 \/ 14/);assert.equal(saved().attempts.length,17);
- await boot();click({page:'dashboard'});assert.equal(el('attempts').textContent,17);assert.equal(el('correct').textContent,15);
- click({page:'practice'});assert.equal(el('checkAnswer').disabled,true);el('restartPractice').onclick();assert.equal(el('checkAnswer').disabled,false);assert.equal(saved().attempts.length,17);
+ for(const [i,id] of ids.entries()){const q=questions.find(q=>q.id===id);el('quizForm').oninput({target:{name:id,value:String(i===0?wrong(q):q.answer)}});}
+ el('quizForm').onsubmit({preventDefault(){}});assert.match(el('quizWork').innerHTML,/9 \/ 10 \(90%\)/);assert.equal(saved().attempts.length,13);assert.equal(saved().quizzes.length,1);assert.equal(saved().quizDraft,null);
+ click({page:'dashboard'});assert.equal(el('correct').textContent,11);assert.equal(el('incorrect').textContent,2);assert.equal(el('accuracy').textContent,'85%');assert.match(el('quizHistory').innerHTML,/9\/10/);
+ const quizId=saved().quizzes[0].id;click({review:quizId});assert.match(el('quizWork').innerHTML,/9 \/ 10/);assert.equal(saved().attempts.length,13);
+ await boot();click({page:'dashboard'});assert.equal(el('attempts').textContent,13);assert.equal(el('correct').textContent,11);
+ click({page:'practice'});assert.equal(el('checkAnswer').disabled,true);el('restartPractice').onclick();assert.equal(el('checkAnswer').disabled,false);assert.equal(saved().attempts.length,13);
 });
 test('Unreadable storage is preserved; no silent overwrite',async()=>{
  memory.clear();memory.set(STORAGE_KEY,'{bad json');await boot();assert.match(el('saveStatus').textContent,/Session only|backup/i);
@@ -147,12 +170,12 @@ test('All eleven chapters support hints and immediate practice feedback, quiz as
   el('showHint').onclick();assert.equal(el('hint').hidden,false);answerPractice(list[0].answer);assert.match(el('feedback').innerHTML,/Correct/);
   el('nextQuestion').onclick();answerPractice(wrong(list[1]));assert.match(el('feedback').innerHTML,/Incorrect/);assert.ok(el('feedback').innerHTML.includes(list[1].explanation));
   click({page:'quiz'});el('quizTopic').value=topic.id;el('startQuiz').onclick();const draft=saved().quizDraft;
-  assert.deepEqual(draft.ids,list.map(q=>q.id));assert.doesNotMatch(el('quizWork').innerHTML,/Correct answer:|Hint:|Show hint/);
+  assert.equal(draft.ids.length,10);assert.equal(new Set(draft.ids).size,10);assert.ok(draft.ids.every(id=>list.some(q=>q.id===id)));assert.deepEqual(new Set(draft.ids.map(id=>list.find(q=>q.id===id).type)),new Set(['choice','numeric']));assert.doesNotMatch(el('quizWork').innerHTML,/Correct answer:|Hint:|Show hint/);
   const before=saved().attempts.length;el('quizForm').onsubmit({preventDefault(){}});assert.equal(saved().attempts.length,before);assert.match(el('quizError').textContent,/Complete all answers/);
   for(const q of list)el('quizForm').oninput({target:{name:q.id,value:String(q.answer)}});
-  el('quizForm').onsubmit({preventDefault(){}});assert.ok(el('quizWork').innerHTML.includes(`${list.length} / ${list.length} (100%)`));assert.match(el('quizWork').innerHTML,/Correct answer:/);
+  el('quizForm').onsubmit({preventDefault(){}});assert.ok(el('quizWork').innerHTML.includes(`10 / 10 (100%)`));assert.match(el('quizWork').innerHTML,/Correct answer:/);
  }
- assert.equal(saved().quizzes.length,11);assert.equal(saved().attempts.length,172);await boot();click({page:'dashboard'});assert.equal(el('attempts').textContent,150);assert.equal(el('correct').textContent,150);assert.equal(el('accuracy').textContent,'100%');
+ assert.equal(saved().quizzes.length,11);assert.equal(saved().attempts.length,132);await boot();click({page:'dashboard'});assert.equal(el('attempts').textContent,110);assert.equal(el('correct').textContent,110);assert.equal(el('accuracy').textContent,'100%');
 });
 
 test('Old incompatible question versions are archived without losing the now-active introduction topic',async()=>{
@@ -161,9 +184,9 @@ test('Old incompatible question versions are archived without losing the now-act
  assert.equal(saved().attempts.length,3);assert.equal(saved().quizDraft,null);assert.equal(saved().archivedQuizDrafts[0].answers['open-1'],'0');assert.equal(saved().practice.topic,'intro');
  await boot();assert.equal(saved().archivedQuizDrafts.length,1);click({page:'practice'});assert.match(el('counter').textContent,/Question 6 of 14/);
 });
-test('Compatible two-question unfinished quiz expands to the full topic pool and keeps already entered answers',async()=>{
+test('Compatible legacy two-question unfinished quiz retains its exact selection and entered answers',async()=>{
  memory.clear();memory.set(STORAGE_KEY,JSON.stringify({version:2,attempts:[],quizzes:[],practice:{topic:'open',index:0,drafts:{},checked:{},hints:{}},quizDraft:{id:'partial',topic:'energy',difficulty:'hard',ids:['energy-5-r2','energy-6-r2'],answers:{'energy-5-r2':'1.4'}}}));
- await boot();click({page:'quiz'});assert.equal(saved().quizDraft.ids.length,14);assert.equal(saved().quizDraft.answers['energy-5-r2'],'1.4');assert.equal(saved().quizDraft.difficulty,undefined);
+ await boot();click({page:'quiz'});assert.equal(saved().quizDraft.ids.length,2);assert.equal(saved().quizDraft.answers['energy-5-r2'],'1.4');assert.equal(saved().quizDraft.difficulty,undefined);
 });
 test('All lecture cards offer practice while both alternate lecture PDFs remain accessible',async()=>{
  memory.clear();await boot();assert.equal((el('homeTopics').innerHTML.match(/data-lecture=/g)||[]).length,11);assert.equal((el('homeTopics').innerHTML.match(/data-study=/g)||[]).length,11);assert.equal((el('homeTopics').innerHTML.match(/Reading only/g)||[]).length,0);
@@ -171,27 +194,27 @@ test('All lecture cards offer practice while both alternate lecture PDFs remain 
  assert.match(el('libraryItems').innerHTML,/<p class="source">31 pages<\/p>/);assert.doesNotMatch(el('libraryItems').innerHTML,/CE341 instructor lecture|Additional supplied scan|Additional supplied version/);
  assert.match(el('libraryItems').innerHTML,/Alternate lecture PDF · 35-page scan/);assert.match(el('libraryItems').innerHTML,/Alternate lecture PDF · 28 pages/);
 });
-test('An unfinished six-question quiz expands to the full topic pool while completed six-question results retain their original score',async()=>{
+test('Legacy unfinished and completed six-question quizzes keep their selections and scores',async()=>{
  memory.clear();const topicQuestions=questions.filter(q=>q.topic==='open').slice(0,6),results=topicQuestions.map(q=>({questionId:q.id,topic:q.topic,correct:true,value:q.answer}));
  memory.set(STORAGE_KEY,JSON.stringify({version:2,attempts:results.map((q,i)=>({...q,id:'old-'+i,date:'2026-11-01',mode:'quiz'})),quizzes:[{id:'completed-six',topic:'open',date:'2026-11-01',results}],practice:{topic:'open',index:5,drafts:{},checked:{},hints:{}},quizDraft:{id:'unfinished-six',topic:'open',ids:topicQuestions.map(q=>q.id),answers:{[topicQuestions[0].id]:String(topicQuestions[0].answer)}}}));
- await boot();assert.equal(saved().quizDraft.ids.length,14);assert.equal(saved().quizDraft.answers[topicQuestions[0].id],String(topicQuestions[0].answer));click({page:'dashboard'});assert.equal(el('attempts').textContent,6);assert.match(el('quizHistory').innerHTML,/6\/6/);
- await boot();assert.equal(saved().quizDraft.ids.length,14);click({page:'practice'});assert.match(el('counter').textContent,/Question 6 of 14/);
+ await boot();assert.equal(saved().quizDraft.ids.length,6);assert.equal(saved().quizDraft.answers[topicQuestions[0].id],String(topicQuestions[0].answer));click({page:'dashboard'});assert.equal(el('attempts').textContent,6);assert.match(el('quizHistory').innerHTML,/6\/6/);
+ await boot();assert.equal(saved().quizDraft.ids.length,6);click({page:'practice'});assert.match(el('counter').textContent,/Question 6 of 14/);
 });
 test('Page-number field normalizes Arabic and Persian digits without changing study state',async()=>{
  memory.clear();await boot();el('pdfPage').value='٦۱';el('pdfPage').oninput();assert.equal(el('pdfPage').value,'61');
 });
-test('The former ten-question edition keeps a completed score and expands an unfinished quiz to fourteen',async()=>{
+test('The former ten-question edition keeps both a completed score and an unfinished selection unchanged',async()=>{
  memory.clear();const list=questions.filter(q=>q.topic==='open').slice(0,10),answers=Object.fromEntries(list.map(q=>[q.id,String(q.answer)]));
  const results=list.map((q,i)=>({questionId:q.id,topic:q.topic,correct:i<6,value:i<6?q.answer:wrong(q)}));
  memory.set(STORAGE_KEY,JSON.stringify({version:2,attempts:results.map((r,i)=>({...r,id:'prior-'+i,quizId:'prior-ten',mode:'quiz',date:'2026-12-13T12:00:00Z'})),quizzes:[{id:'prior-ten',topic:'open',date:'2026-12-13T12:00:00Z',results}],practice:{topic:'open',index:9,checked:{},drafts:{},hints:{}},quizDraft:{id:'unfinished-ten',topic:'open',ids:list.map(q=>q.id),answers}}));
- await boot();assert.equal(saved().quizDraft.ids.length,14);assert.deepEqual(saved().quizDraft.answers,answers);assert.deepEqual(saved().quizzes[0].results,results);
+ await boot();assert.equal(saved().quizDraft.ids.length,10);assert.deepEqual(saved().quizDraft.answers,answers);assert.deepEqual(saved().quizzes[0].results,results);
  click({page:'dashboard'});assert.match(el('quizHistory').innerHTML,/6\/10 correct/);assert.equal(el('attempts').textContent,10);assert.equal(el('correct').textContent,6);
- await boot();assert.equal(saved().quizDraft.ids.length,14);assert.equal(saved().quizzes[0].results.length,10);assert.equal(saved().attempts.length,10);
+ await boot();assert.equal(saved().quizDraft.ids.length,10);assert.equal(saved().quizzes[0].results.length,10);assert.equal(saved().attempts.length,10);
 });
 test('Student interface omits AI provenance labels and update banner while retaining storage safety',async()=>{
  memory.clear();await boot();assert.doesNotMatch(html,/storageWarning|questionMeta/);
  click({page:'practice'});assert.doesNotMatch(el('answers').innerHTML,/AI-drafted|AI draft/);
  click({page:'quiz'});el('quizTopic').value='open';el('startQuiz').onclick();assert.doesNotMatch(el('quizWork').innerHTML,/AI-drafted|AI draft|Revised original question/);
  for(const id of saved().quizDraft.ids)el('quizForm').oninput({target:{name:id,value:String(questions.find(q=>q.id===id).answer)}});
- el('quizForm').onsubmit({preventDefault(){}});assert.doesNotMatch(el('quizWork').innerHTML,/AI-drafted|AI draft|Revised original question/);assert.equal(saved().attempts.length,count('open'));
+ el('quizForm').onsubmit({preventDefault(){}});assert.doesNotMatch(el('quizWork').innerHTML,/AI-drafted|AI draft|Revised original question/);assert.equal(saved().attempts.length,10);
 });

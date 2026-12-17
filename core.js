@@ -23,7 +23,23 @@ export function statistics(attempts, chapters) {
   return {total:attempts.length,correct,incorrect:attempts.length-correct,accuracy:attempts.length?correct/attempts.length:null,rows,weak,strong,next};
 }
 export const STORAGE_KEY='ce341_progress_v2';
-export function emptyState(){return {version:2,attempts:[],quizzes:[],practice:{topic:'open',index:0,bankVersion:'r2',drafts:{},checked:{},hints:{},rounds:{}},quizDraft:null};}
+// Mix question types and prefer items omitted from the previous quiz. The bank
+// itself stays unchanged; only a new attempt's selection/order is randomized.
+export function selectQuizQuestions(pool,previousIds=[],random=Math.random){
+ const shuffle=list=>{
+  const copy=[...list];
+  for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}
+  return copy;
+ };
+ const size=Math.min(10,pool.length),previous=new Set(previousIds);
+ const choices=pool.filter(q=>q.type==='choice'),numbers=pool.filter(q=>q.type==='numeric');
+ let choiceCount=Math.round(size*choices.length/Math.max(1,pool.length));
+ if(choices.length&&numbers.length&&size>1)choiceCount=Math.max(1,Math.min(size-1,choiceCount));
+ choiceCount=Math.max(size-numbers.length,Math.min(choices.length,choiceCount));
+ const take=(list,n)=>[...shuffle(list.filter(q=>!previous.has(q.id))),...shuffle(list.filter(q=>previous.has(q.id)))].slice(0,n);
+ return shuffle([...take(choices,choiceCount),...take(numbers,size-choiceCount)]);
+}
+export function emptyState(){return {version:2,attempts:[],quizzes:[],practice:{topic:'open',index:0,bankVersion:'r2',drafts:{},checked:{},hints:{},rounds:{}},quizDraft:null,quizSelections:{}};}
 // Select the most recently answered round per topic without deleting history.
 // Older records have no round IDs: split them at mode changes or repeated questions.
 export function latestAttemptProgress(attempts){

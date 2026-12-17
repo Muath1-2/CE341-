@@ -2,8 +2,35 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chapters,questions,practiceTopics} from '../bank.js';
-import {evaluate,statistics,validateState,emptyState} from '../core.js';
+import {evaluate,statistics,validateState,emptyState,selectQuizQuestions} from '../core.js';
 import {recomputeExtension} from './new-formulas.mjs';
+
+test('Each chapter quiz selects ten unique questions with both types, without changing the bank',()=>{
+ const before=JSON.stringify(questions);
+ let seed=42;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ for(const topic of practiceTopics){
+  const pool=questions.filter(q=>q.topic===topic.id);let previous=[];const seen=new Set();
+  for(let i=0;i<20;i++){
+   const quiz=selectQuizQuestions(pool,previous,random),ids=quiz.map(q=>q.id);
+   assert.equal(ids.length,10);assert.equal(new Set(ids).size,10);assert.ok(quiz.every(q=>q.topic===topic.id));
+   assert.ok(quiz.some(q=>q.type==='choice'));assert.ok(quiz.some(q=>q.type==='numeric'));
+   assert.notDeepEqual([...ids].sort(),[...previous].sort());ids.forEach(id=>seen.add(id));previous=ids;
+  }
+  assert.equal(seen.size,pool.length,topic.id+' rotates through the full chapter bank');
+ }
+ assert.equal(JSON.stringify(questions),before);
+});
+test('Selection changes membership even when random ordering happens to repeat',()=>{
+ for(const topic of practiceTopics){const pool=questions.filter(q=>q.topic===topic.id),first=selectQuizQuestions(pool,[],()=>0),second=selectQuizQuestions(pool,first.map(q=>q.id),()=>0);
+  assert.ok(second.some(q=>!first.includes(q)));assert.equal(second.length,10);
+ }
+});
+test('Quiz selection safely supports empty, short and single-type pools',()=>{
+ assert.deepEqual(selectQuizQuestions([],[],()=>0),[]);
+ for(const type of ['choice','numeric']){const pool=questions.filter(q=>q.type===type).slice(0,12);
+  assert.equal(selectQuizQuestions(pool).length,10);assert.equal(selectQuizQuestions(pool.slice(0,4)).length,4);
+ }
+});
 test('Question coverage and traceable sources',()=>{
  assert.equal(chapters.length,11);assert.equal(questions.length,150);assert.equal(practiceTopics.length,11);
  assert.equal(new Set(questions.map(q=>q.id)).size,150);
