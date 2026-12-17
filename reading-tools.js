@@ -17,8 +17,9 @@ export function createReadingProgress(storage){
   return value;},get error(){return error;}};
 }
 export function hasReadingNotes(topic){return Object.prototype.hasOwnProperty.call(readingNotes,topic);}
-export function createReadingTools({host,progress,jump}){
- let file=null,total=0,current=1;
+export function createReadingTools({host,progress,jump,onVisibilityChange=()=>{}}){
+ let file=null,total=0,current=1,expanded=true;
+ function updateVisibility(){host.hidden=!file||!expanded;onVisibilityChange(!host.hidden,!!file);}
  const find=selector=>host.querySelector(selector);
  const refs=pages=>`<span class="muted small">Original lecture · PDF pages ${pages.join(', ')}</span>`;
  function renderProgress(){
@@ -31,7 +32,7 @@ export function createReadingTools({host,progress,jump}){
  return {
   resume(path,pages){return progress.get(path,pages).lastPage;},
   open(chapter,path,pages,canonical=true){
-   file=null;host.hidden=!hasReadingNotes(chapter.id);if(host.hidden){host.innerHTML='';return;}
+   file=null;if(!hasReadingNotes(chapter.id)){host.innerHTML='';updateVisibility();return;}
    file=path;total=pages;current=1;
    const notes=readingNotes[chapter.id],label=`${chapter.number===0?'Lesson':'Chapter'} ${chapter.label}`;
    host.innerHTML=`<h3>Study tools · ${esc(label)}</h3>
@@ -47,12 +48,14 @@ export function createReadingTools({host,progress,jump}){
    find('[data-reading-resume]').textContent=`Resume saved page ${savedPage}`;
    find('[data-reading-resume]').onclick=()=>jump(savedPage);
    renderProgress();
+   updateVisibility();
   },
+  toggle(){if(!file)return;expanded=!expanded;updateVisibility();},
   page(page){
-   if(!file||host.hidden||!Number.isInteger(page)||page<1||page>total)return;
+   if(!file||!Number.isInteger(page)||page<1||page>total)return;
    const prior=progress.get(file,total);if(page===current&&prior.lastPage===page&&prior.visited.includes(page))return;
    current=page;progress.visit(file,page,total);renderProgress();
   },
-  close(){file=null;host.hidden=true;}
+  close(){file=null;updateVisibility();}
  };
 }

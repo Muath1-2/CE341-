@@ -15,6 +15,21 @@ test('Reading progress records distinct visits and restores all thirteen PDF var
  const reloaded=createReadingProgress(f.storage);for(const [i,c] of files.entries())assert.deepEqual(reloaded.get(c.file,c.pages),{lastPage:i+2,visited:[i+2,c.pages]});assert.equal(f.memory.get('ce341_progress_v2'),'untouched study data');
  p.visit(files[0].file,999,31);assert.equal(p.get(files[0].file,31).lastPage,2);
 });
+test('Study tools hide and reopen in all readers while hidden pages still save and closed readers stop saving',()=>{
+ const f=fixture(),progress=createReadingProgress(f.storage),events=[];
+ const tools=createReadingTools({host:f.host,progress,jump(){},onVisibilityChange:(visible,available)=>events.push([visible,available])});
+ const readers=chapters.map(c=>({chapter:c,file:c.file,pages:c.pages}));
+ readers.push({chapter:chapters.find(c=>c.id==='uniform'),file:'materials/chapter-3-alternate.pdf',pages:35},{chapter:chapters.find(c=>c.id==='gvf'),file:'materials/chapter-4-additional.pdf',pages:28});
+ for(const {chapter,file,pages} of readers){
+  tools.open(chapter,file,pages);assert.equal(f.host.hidden,false);assert.deepEqual(events.at(-1),[true,true]);
+  const content=f.host.innerHTML;tools.page(2);tools.toggle();assert.equal(f.host.hidden,true);assert.deepEqual(events.at(-1),[false,true]);
+  tools.page(7);assert.equal(progress.get(file,pages).lastPage,7);assert.ok(progress.get(file,pages).visited.includes(7));assert.match(f.get('reading-status').textContent,/Last page 7/);
+  tools.toggle();assert.equal(f.host.hidden,false);assert.equal(f.host.innerHTML,content);assert.deepEqual(events.at(-1),[true,true]);
+  tools.close();assert.equal(f.host.hidden,true);assert.deepEqual(events.at(-1),[false,false]);const writes=f.writes();tools.page(8);assert.equal(f.writes(),writes);
+ }
+ tools.open(chapters[0],chapters[0].file,chapters[0].pages);tools.toggle();tools.close();tools.open(chapters[1],chapters[1].file,chapters[1].pages);assert.equal(f.host.hidden,true);tools.toggle();assert.equal(f.host.hidden,false);
+ assert.equal(f.memory.get('ce341_progress_v2'),'untouched study data');
+});
 test('Resume, progress meter and repeated-scroll suppression work in every chapter',()=>{
  const f=fixture(),p=createReadingProgress(f.storage);let jumped;const tools=createReadingTools({host:f.host,progress:p,jump:n=>jumped=n});
  for(const c of chapters){p.visit(c.file,8,c.pages);tools.open(c,c.file,c.pages);assert.equal(tools.resume(c.file,c.pages),8);f.get('reading-resume').onclick();assert.equal(jumped,8);tools.page(8);const writes=f.writes();tools.page(8);assert.equal(f.writes(),writes);tools.page(c.pages);assert.equal(p.get(c.file,c.pages).lastPage,c.pages);assert.equal(f.get('reading-meter').attrs['aria-valuenow'],String(Math.round(200/c.pages)));assert.match(f.get('reading-status').textContent,/2\//);tools.close();tools.page(1);assert.equal(p.get(c.file,c.pages).lastPage,c.pages);}

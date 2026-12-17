@@ -115,3 +115,8 @@ Performance by chapter, summary totals, strongest/weakest topics and recommendat
 Historical attempts and all quiz results remain saved under ce341_progress_v2. Stable practice-round IDs preserve scores on reload and keep chapters independent. Current old checked answers receive round metadata without changing answers or grades. Older untagged historical practice rounds have no exact saved boundaries; the display groups the latest consecutive non-repeated questions, separating quizzes/modes and repeated questions. New rounds use explicit IDs. Original question data, lecture PDFs and reading progress are unchanged. Backup: CE341_Backup_Before_Latest_Attempt_2026-12-13.zip.
 
 Validation: all 133 Node tests pass, including replacement by a new practice round, latest submitted quiz, topic independence, retained history, legacy partial-round migration and reload. These are automated DOM-contract and data tests; live-browser visual acceptance has not been claimed.
+
+
+## Study tools visibility (2026-12-17)
+
+The lecture toolbar toggles Hide tools / Show tools. Hiding the panel releases its column so the lecture reader can use the available width, while retaining the current PDF page, zoom, reading notes and visited-page tracking. The chosen visibility remains consistent across lectures in the current session. Closing the lecture stops page tracking for that reader. The button exposes its expanded state and controlled panel to assistive technology. This fixes the previous button that only scrolled to the tools.

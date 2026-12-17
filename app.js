@@ -1,7 +1,7 @@
 import {chapters,questions,practiceTopics} from './bank.js';
 import {installSelectionActions,latinDigits} from './pdf-tools.js';
 import {evaluate,statistics,emptyState,validateState,STORAGE_KEY,activeProgress,latestAttemptProgress} from './core.js';
-import {createReadingProgress,createReadingTools,hasReadingNotes} from './reading-tools.js';
+import {createReadingProgress,createReadingTools} from './reading-tools.js';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const titles={home:'Learning Overview',library:'Course Library',practice:'Guided Practice',quiz:'Quiz Mode',dashboard:'Learning Dashboard'};
 let state=emptyState(), page='home', recommended='open', displayedQuiz=null;
@@ -151,7 +151,13 @@ $('studyRecommended').onclick=()=>{state.practice.topic=recommended;state.practi
 // Original PDFs in a continuous, lazily rendered reading surface.
 let pdfjs,pdfDoc=null,loadTask=null,loadId=0,reader=null,fullscreen=null,pdfRotation=0,fullscreenActive=false,previousZoom='fit';
 const readingProgress=createReadingProgress({getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)});
-const readingTools=createReadingTools({host:$('readingTools'),progress:readingProgress,jump:page=>reader?.jump(page)});
+const readingTools=createReadingTools({host:$('readingTools'),progress:readingProgress,jump:page=>reader?.jump(page),onVisibilityChange:(visible,available)=>{
+  const button=$('readingToolsLink'),label=visible?'Hide study tools':'Show study tools';
+  button.hidden=!available;button.textContent=visible?'Hide tools':'Show tools';button.title=label;
+  button.setAttribute('aria-label',label);button.setAttribute('aria-expanded',String(visible));
+  $('readingLayout').classList.toggle('has-study-tools',visible);
+  if(available&&pdfDoc&&page==='library')reader?.layout({zoom:$('pdfZoom').value,page:reader.currentPage});
+}});
 async function ensureReader(){
   if(reader)return;
   pdfjs ||= await import('./vendor/pdf.min.mjs');
@@ -177,8 +183,6 @@ async function openLecture(topic,startPage=null,alternate=false,additional=false
   const pages=alternate?35:additional?28:c.pages;
   startPage=startPage??readingTools.resume(file,pages);
   readingTools.open(c,file,pages,!alternate&&!additional);
-  $('readingLayout').classList.toggle('has-study-tools',hasReadingNotes(c.id));
-  $('readingToolsLink').hidden=!(hasReadingNotes(c.id));
   $('pdfDownload').href=$('pdfNative').href=file;$('pdfStatus').textContent='Loading original lecture…';$('pdfCount').textContent='';
   for(const id of ['pdfPage','pdfZoom','pdfRotate','pdfFullscreen'])$(id).disabled=true;
   $('lectureViewer').scrollIntoView({behavior:'smooth',block:'start'});
@@ -191,7 +195,7 @@ async function openLecture(topic,startPage=null,alternate=false,additional=false
     for(const id of ['pdfPage','pdfZoom','pdfRotate','pdfFullscreen'])$(id).disabled=false;
   }catch(err){if(token===loadId)$('pdfStatus').textContent='Unable to display this PDF. Use Open original or Download PDF. Confirm the local server and materials file are available.';}
 }
-$('readingToolsLink').onclick=()=>{$('readingTools').scrollIntoView({behavior:'smooth',block:'start'});$('readingTools').focus({preventScroll:true});};
+$('readingToolsLink').onclick=()=>{readingTools.toggle();if(!$('readingTools').hidden){$('readingTools').scrollIntoView({behavior:'smooth',block:'start'});$('readingTools').focus({preventScroll:true});}};
 $('pdfPage').onchange=()=>reader?.jump($('pdfPage').value);
 $('pdfPage').oninput=()=>{$('pdfPage').value=latinDigits($('pdfPage').value).replace(/[^0-9]/g,'');};
 $('pdfPage').onkeydown=event=>{if(event.key==='Enter'){event.preventDefault();reader?.jump($('pdfPage').value);}};
