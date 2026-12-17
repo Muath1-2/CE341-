@@ -19,6 +19,7 @@ test('All eleven active topics and 150 questions; difficulty, translation and so
  for(const q of questions){assert.ok(q.source.pages.includes(q.source.previewPage));if(q.type==='numeric')assert.ok(q.calculation);}
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),app=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8'),tools=fs.readFileSync(new URL('../pdf-tools.js',import.meta.url),'utf8');
  assert.doesNotMatch(html+app,/practiceDifficulty|quizDifficulty|Preview Source|data-preview/);assert.doesNotMatch(tools,/translate.google|Translate to Arabic/);
+ assert.doesNotMatch(html,/Ten questions per selected topic|covering Chapters 1–5/);
  assert.match(html,/<footer[^>]*>CE341 Study Tutor · Developed by Muath Hamad<\/footer>/);
 });
 function mockDOM(){
