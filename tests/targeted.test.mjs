@@ -12,9 +12,9 @@ test('Higher resolution is bounded and ordinary chapter rendering keeps its prev
  }
  const source=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8');assert.match(source,/quality:\[0,8\]\.includes\(c.number\)\?'high':'normal'/);
 });
-test('Only five active topics and 50 questions; difficulty, translation and source-preview controls remain absent',()=>{
- assert.equal(questions.length,50);assert.equal(practiceTopics.length,5);assert.equal(chapters.length,11);
- for(const topic of practiceTopics)assert.equal(questions.filter(q=>q.topic===topic.id).length,10);
+test('All eleven active topics and 150 questions; difficulty, translation and source-preview controls remain absent',()=>{
+ assert.equal(questions.length,150);assert.equal(practiceTopics.length,11);assert.equal(chapters.length,11);
+ for(const topic of practiceTopics)assert.equal(questions.filter(q=>q.topic===topic.id).length,topic.number<=6?14:13);
  assert.ok(questions.filter(q=>q.newAIDraft).length>=6);assert.ok(new Set(questions.filter(q=>q.newAIDraft).map(q=>q.topic)).size>=3);
  for(const q of questions){assert.ok(q.source.pages.includes(q.source.previewPage));if(q.type==='numeric')assert.ok(q.calculation);}
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),app=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8'),tools=fs.readFileSync(new URL('../pdf-tools.js',import.meta.url),'utf8');

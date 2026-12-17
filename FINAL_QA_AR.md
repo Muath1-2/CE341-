@@ -1,3 +1,5 @@
+> Historical change/verification record. The current 150-question, eleven-topic edition is documented in README.md and COMPLIANCE_AND_QA.md; earlier counts and removed controls below describe their original review dates.
+
 # تقرير الإصلاح والمراجعة النهائية
 
 التاريخ: 2026-11-03.

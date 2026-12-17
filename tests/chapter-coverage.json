@@ -1,172 +1,341 @@
-[
-  {
-    "topic": "open",
-    "source": "materials/chapter-1.pdf",
-    "groups": [
-      {
-        "section": "Beginning: definitions, flow classification and prismatic geometry",
-        "pdfRange": "2\u20139",
-        "questionNumbers": [
-          1,
-          4,
-          6
-        ]
-      },
-      {
-        "section": "Middle: velocity corrections, pressure and continuity",
-        "pdfRange": "11\u201320",
-        "questionNumbers": [
-          2,
-          3,
-          5,
-          7,
-          8
-        ]
-      },
-      {
-        "section": "Final: energy with losses; momentum and baffle-block application",
-        "pdfRange": "21\u201332",
-        "questionNumbers": [
-          9,
-          10
-        ]
-      }
-    ]
-  },
-  {
-    "topic": "energy",
-    "source": "materials/chapter-2.pdf",
-    "groups": [
-      {
-        "section": "Beginning: energy head, alternate depths, Froude and specific-energy calculations",
-        "pdfRange": "2\u201311",
-        "questionNumbers": [
-          1,
-          2,
-          3,
-          5,
-          6
-        ]
-      },
-      {
-        "section": "Middle: rectangular, triangular and trapezoidal critical-flow calculations",
-        "pdfRange": "13\u201320",
-        "questionNumbers": [
-          4,
-          7,
-          8
-        ]
-      },
-      {
-        "section": "Final: limiting hump height and the worked subcritical hump transition",
-        "pdfRange": "21\u201331",
-        "questionNumbers": [
-          9,
-          10
-        ]
-      }
-    ]
-  },
-  {
-    "topic": "uniform",
-    "source": "materials/chapter-3.pdf",
-    "groups": [
-      {
-        "section": "Beginning: uniform slopes, hydraulic radius and resistance equations",
-        "pdfRange": "4\u201310",
-        "questionNumbers": [
-          1,
-          2,
-          3,
-          7
-        ]
-      },
-      {
-        "section": "Middle: Horton composite roughness, Manning computations and geometry",
-        "pdfRange": "12\u201323",
-        "questionNumbers": [
-          4,
-          5,
-          8
-        ]
-      },
-      {
-        "section": "Final: efficient rectangle and constrained/unconstrained trapezoid analysis",
-        "pdfRange": "25\u201334",
-        "questionNumbers": [
-          6,
-          9,
-          10
-        ]
-      }
-    ]
-  },
-  {
-    "topic": "gvf",
-    "source": "materials/chapter-4.pdf",
-    "groups": [
-      {
-        "section": "Beginning: GVF assumptions, energy slope and differential equation",
-        "pdfRange": "2\u20138",
-        "questionNumbers": [
-          1,
-          2,
-          3,
-          4,
-          6
-        ]
-      },
-      {
-        "section": "Middle: profile regions, near-critical validity and worked Example 4.1",
-        "pdfRange": "9\u201319",
-        "questionNumbers": [
-          5,
-          7,
-          8
-        ]
-      },
-      {
-        "section": "Final: composite profiles and slope-change/jump interpretation",
-        "pdfRange": "20\u201325",
-        "questionNumbers": [
-          9,
-          10
-        ]
-      }
-    ]
-  },
-  {
-    "topic": "jump",
-    "source": "materials/chapter-5.pdf",
-    "groups": [
-      {
-        "section": "Beginning: jump formation, momentum, sequent depths and energy loss",
-        "pdfRange": "2\u20138",
-        "questionNumbers": [
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ]
-      },
-      {
-        "section": "Middle: Froude classification, empirical length and jump height",
-        "pdfRange": "9\u201313",
-        "questionNumbers": [
-          7,
-          8
-        ]
-      },
-      {
-        "section": "Final: worked applications, downstream flow checks and energy-loss fraction",
-        "pdfRange": "14\u201318",
-        "questionNumbers": [
-          9,
-          10
-        ]
-      }
-    ]
-  }
-]
+{
+  "total": 150,
+  "retained": 50,
+  "added": 100,
+  "method": "AI-assisted original text and rendered-slide review; automated numerical checks; independent human review pending",
+  "chapters": [
+    {
+      "chapter": "0",
+      "number": 0,
+      "name": "Water Resources & Hydrology — Course Introduction",
+      "questions": 14,
+      "new": 14,
+      "choice": 10,
+      "numeric": 4,
+      "sourceFile": "materials/chapter-0.pdf",
+      "sourcePages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        25,
+        27,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "chapter": "1",
+      "number": 1,
+      "name": "Introduction to Open Channel Flow",
+      "questions": 14,
+      "new": 4,
+      "choice": 6,
+      "numeric": 8,
+      "sourceFile": "materials/chapter-1.pdf",
+      "sourcePages": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        25,
+        26,
+        27,
+        28,
+        31,
+        32
+      ]
+    },
+    {
+      "chapter": "2",
+      "number": 2,
+      "name": "Specific Energy & Critical Flow",
+      "questions": 14,
+      "new": 4,
+      "choice": 5,
+      "numeric": 9,
+      "sourceFile": "materials/chapter-2.pdf",
+      "sourcePages": [
+        3,
+        4,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "chapter": "3",
+      "number": 3,
+      "name": "Uniform Flow",
+      "questions": 14,
+      "new": 4,
+      "choice": 4,
+      "numeric": 10,
+      "sourceFile": "materials/chapter-3.pdf",
+      "sourcePages": [
+        4,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34
+      ]
+    },
+    {
+      "chapter": "4",
+      "number": 4,
+      "name": "Gradually Varied Flow",
+      "questions": 14,
+      "new": 4,
+      "choice": 10,
+      "numeric": 4,
+      "sourceFile": "materials/chapter-4.pdf",
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        13,
+        14,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22,
+        24,
+        25
+      ]
+    },
+    {
+      "chapter": "5",
+      "number": 5,
+      "name": "Rapidly Varied Flow — Hydraulic Jump",
+      "questions": 14,
+      "new": 4,
+      "choice": 7,
+      "numeric": 7,
+      "sourceFile": "materials/chapter-5.pdf",
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17
+      ]
+    },
+    {
+      "chapter": "6",
+      "number": 6,
+      "name": "Dimensional Analysis & Similarity",
+      "questions": 14,
+      "new": 14,
+      "choice": 6,
+      "numeric": 8,
+      "sourceFile": "materials/chapter-6.pdf",
+      "sourcePages": [
+        4,
+        9,
+        10,
+        11,
+        15,
+        16,
+        19,
+        20,
+        24,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "chapter": "7",
+      "number": 7,
+      "name": "Surface Water Hydrology — Rainfall",
+      "questions": 13,
+      "new": 13,
+      "choice": 5,
+      "numeric": 8,
+      "sourceFile": "materials/chapter-7.pdf",
+      "sourcePages": [
+        9,
+        11,
+        13,
+        14,
+        16,
+        17,
+        22,
+        23,
+        24,
+        28,
+        32,
+        34,
+        39,
+        40,
+        44,
+        45,
+        51,
+        55
+      ]
+    },
+    {
+      "chapter": "8",
+      "number": 8,
+      "name": "Abstractions & Runoff",
+      "questions": 13,
+      "new": 13,
+      "choice": 6,
+      "numeric": 7,
+      "sourceFile": "materials/chapter-8.pdf",
+      "sourcePages": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "chapter": "9",
+      "number": 9,
+      "name": "Groundwater — Part A",
+      "questions": 13,
+      "new": 13,
+      "choice": 8,
+      "numeric": 5,
+      "sourceFile": "materials/chapter-9.pdf",
+      "sourcePages": [
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    {
+      "chapter": "9B",
+      "number": 10,
+      "name": "Groundwater — Part B (9-b)",
+      "questions": 13,
+      "new": 13,
+      "choice": 5,
+      "numeric": 8,
+      "sourceFile": "materials/chapter-10.pdf",
+      "sourcePages": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        19,
+        21,
+        22,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33
+      ]
+    }
+  ]
+}

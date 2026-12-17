@@ -1,3 +1,5 @@
+> Historical change/verification record. The current 150-question, eleven-topic edition is documented in README.md and COMPLIANCE_AND_QA.md; earlier counts and removed controls below describe their original review dates.
+
 # إصلاح التشغيل المحلي على Windows — 2026-12-13
 
 ## التشخيص وحدوده

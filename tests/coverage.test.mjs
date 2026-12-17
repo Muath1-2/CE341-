@@ -8,11 +8,11 @@ test('Direct jump-loss task remains compatible with the previous numerical answe
  const q=questions.find(q=>q.id==='jump-5-r2');assert.equal(q.calculation.kind,'jumpLoss');assert.equal(evaluate(q,'0.7058601617771534').correct,true);assert.equal(evaluate(q,'0.706').correct,true);
 });
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
-test('Fifty unique questions, ten per active chapter, with both types and beginning/middle/final coverage',()=>{
- assert.equal(questions.length,50);assert.equal(new Set(questions.map(q=>normalize(q.prompt))).size,50);
- assert.equal(new Set(questions.map(q=>q.id)).size,50);
- const finalStart={1:21,2:21,3:25,4:20,5:14};
- for(const topic of practiceTopics){const list=questions.filter(q=>q.topic===topic.id);assert.equal(list.length,10);assert.ok(list.some(q=>q.type==='choice'));assert.ok(list.some(q=>q.type==='numeric'));assert.ok(list.some(q=>q.source.pages.some(p=>p<=8)));assert.ok(list.some(q=>q.source.pages.some(p=>p>8&&p<finalStart[topic.number])));assert.ok(list.some(q=>q.source.pages.some(p=>p>=finalStart[topic.number])));}
+test('150 unique questions cover all eleven topics with both types and beginning/middle/final sections',()=>{
+ assert.equal(questions.length,150);assert.equal(new Set(questions.map(q=>normalize(q.prompt))).size,150);
+ assert.equal(new Set(questions.map(q=>q.id)).size,150);
+ const sections={0:[10,25],1:[8,21],2:[8,21],3:[10,25],4:[8,20],5:[6,14],6:[14,29],7:[18,39],8:[7,14],9:[11,25],10:[9,25]};
+ for(const topic of practiceTopics){const list=questions.filter(q=>q.topic===topic.id),[early,late]=sections[topic.number];assert.equal(list.length,topic.number<=6?14:13);assert.ok(list.some(q=>q.type==='choice'));assert.ok(list.some(q=>q.type==='numeric'));assert.ok(list.some(q=>q.source.pages.some(p=>p<=early)),topic.id+' beginning');assert.ok(list.some(q=>q.source.pages.some(p=>p>early&&p<late)),topic.id+' middle');assert.ok(list.some(q=>q.source.pages.some(p=>p>=late)),topic.id+' final');}
  for(const q of questions){assert.ok(q.explanation&&q.hint);if(q.options){assert.equal(q.options.length,4);assert.equal(new Set(q.options.map(normalize)).size,4);assert.ok(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);}else assert.ok(q.unit&&q.tolerance>=0);}
  const signatures=questions.filter(q=>q.type==='numeric').map(q=>JSON.stringify(q.calculation)+'|'+q.unit);assert.equal(new Set(signatures).size,signatures.length);
 });

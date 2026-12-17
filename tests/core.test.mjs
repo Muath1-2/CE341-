@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {chapters,questions,practiceTopics} from '../bank.js';
 import {evaluate,statistics,validateState,emptyState} from '../core.js';
+import {recomputeExtension} from './new-formulas.mjs';
 test('Question coverage and traceable sources',()=>{
- assert.equal(chapters.length,11);assert.equal(questions.length,50);
- assert.equal(new Set(questions.map(q=>q.id)).size,50);
+ assert.equal(chapters.length,11);assert.equal(questions.length,150);assert.equal(practiceTopics.length,11);
+ assert.equal(new Set(questions.map(q=>q.id)).size,150);
  assert.ok(questions.filter(q=>!q.newAIDraft).length>=20);
  assert.ok(questions.filter(q=>q.newAIDraft).length>=6);
  assert.ok(new Set(questions.filter(q=>q.newAIDraft).map(q=>q.topic)).size>=3);
@@ -15,7 +16,7 @@ for(const q of questions){
  test(q.id+' accepts correct, rejects wrong and empty',()=>{
   assert.equal(evaluate(q,String(q.answer)).correct,true);
   assert.equal(evaluate(q,'').valid,false);assert.equal(evaluate(q,null).valid,false);
-  assert.equal(evaluate(q,String(q.type==='choice'?(q.answer+1)%q.options.length:q.answer+100)).correct,false);
+  assert.equal(evaluate(q,String(q.type==='choice'?(q.answer+1)%q.options.length:q.answer+Math.max(100,q.tolerance*2))).correct,false);
  });
  if(q.type==='numeric')test(q.id+' independent formula and numerical tolerance',()=>{
   const c=q.calculation;let expected;
@@ -65,7 +66,7 @@ for(const q of questions){
    case 'jumpLength':expected=c.factor*(c.y2-c.y1);break;
    case 'downstreamFroude':expected=(c.Q/(c.b*c.y2))/Math.sqrt(c.g*c.y2);break;
    case 'jumpLossPercent':expected=100*(c.y2-c.y1)**3/(4*c.y1*c.y2*c.E1);break;
-   default:assert.fail('Missing independent formula');
+   default:expected=recomputeExtension(c);
   }
   assert.ok(Math.abs(q.answer-expected)<1e-10);
   assert.equal(evaluate(q,String(expected+q.tolerance*.999)).correct,true);
@@ -76,10 +77,10 @@ for(const q of questions){
  });
 }
 test('Dashboard totals, incorrect count, recommendation and ties',()=>{
- let s=statistics([],practiceTopics);assert.equal(s.total,0);assert.equal(s.accuracy,null);assert.equal(s.next.id,'open');
+ let s=statistics([],practiceTopics);assert.equal(s.total,0);assert.equal(s.accuracy,null);assert.equal(s.next.id,'intro');
  s=statistics([{topic:'open',correct:true},{topic:'open',correct:false},{topic:'uniform',correct:false},{topic:'energy',correct:true}],chapters);
  assert.equal(s.total,4);assert.equal(s.correct,2);assert.equal(s.incorrect,2);assert.equal(s.accuracy,.5);assert.equal(s.next.id,'uniform');assert.equal(s.strong.id,'energy');
- s=statistics([{topic:'open',correct:true}],practiceTopics);assert.equal(s.next.id,'energy');
+ s=statistics([{topic:'open',correct:true}],practiceTopics);assert.equal(s.next.id,'intro');
 });
 test('Progress round trip and rejection of malformed state',()=>{
  const s=emptyState();s.attempts.push({questionId:'open-1',topic:'open',correct:true,date:new Date().toISOString()});s.practice.checked['open-1']={correct:true,value:0};

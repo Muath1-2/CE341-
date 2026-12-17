@@ -1,3 +1,5 @@
+> Historical change/verification record. The current 150-question, eleven-topic edition is documented in README.md and COMPLIANCE_AND_QA.md; earlier counts and removed controls below describe their original review dates.
+
 # Course Library reading additions — reviewed all-chapter edition
 
 Date: 2026-12-13. The all-chapter edition was published with user authorization. Latest targeted UI update removes Formula Sheet; Quick Check remains absent.

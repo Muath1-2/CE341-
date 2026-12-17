@@ -1,3 +1,5 @@
+> Historical change/verification record. The current 150-question, eleven-topic edition is documented in README.md and COMPLIANCE_AND_QA.md; earlier counts and removed controls below describe their original review dates.
+
 # Dashboard quiz cards and backup-control cleanup
 
 The saved-quiz dashboard now shows one result card per existing submitted quiz, newest first. Each card contains the chapter/topic name, large percentage, correct/total and incorrect counts, local date/time, progress bar and the existing Review results button. Scores below 50% use red, 50% through below 80% amber, and 80% or higher green. Text labels and an accessible progress-bar value accompany the colors. Historical six-question quizzes keep their original denominator. Styling is scoped to quiz history; the navy/teal design elsewhere is unchanged.

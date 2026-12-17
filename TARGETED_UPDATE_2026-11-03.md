@@ -1,3 +1,5 @@
+> Historical change/verification record. The current 150-question, eleven-topic edition is documented in README.md and COMPLIANCE_AND_QA.md; earlier counts and removed controls below describe their original review dates.
+
 > Historical release notes. Superseded by the current 30-question edition documented in README.md and COMPLIANCE_AND_QA.md. Removed features described below are not active.
 
 # Targeted update — 3 November 2026

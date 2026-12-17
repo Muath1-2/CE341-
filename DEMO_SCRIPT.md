@@ -1,73 +1,42 @@
-# CE341 demonstration — simple English, about 6–7 minutes
+# CE341 Study Tutor — simple English demonstration (5–7 minutes)
 
-## Before recording
+## Prepare
+Use the published URL, the Windows local server, or the self-contained HTML preview. Use a dedicated normal browser profile for a clean demonstration. If answers are already checked, start a new practice round; previous history remains. Rehearse the 14-question quiz beforehand. Do not clear another student's stored data. There is no visible export/restore control.
 
-Extract the ZIP and start `Start-local.cmd`. Use a normal browser profile at `http://localhost:8341`. Complete the manual checklist in COMPLIANCE_AND_QA.md first. For a clean demonstration, use a dedicated normal browser profile, or export your existing progress and show changes relative to your starting totals. Do not use private browsing for the restart-persistence demonstration. If the first practice questions are already checked, choose New practice round; history remains saved.
+## 0:00–0:35 — Overview
+“This is CE341 Study Tutor for Water Resources at Taibah University. It has the original lectures and 150 questions. All eleven topics now support practice and quizzes.”
 
-## 0:00–0:35 — Homepage
+## 0:35–1:30 — Library and reading tools
+Open Chapter 3, Uniform Flow, and show its original 35-page PDF. Scroll continuously, jump to PDF page 9, demonstrate zoom/fullscreen, and press Esc to return. Show Key Concepts, Common Mistakes and saved Reading Progress. Toggle Hide tools / Show tools; the lecture widens while reading continues to save. Mention that all thirteen original PDFs remain, including alternate versions.
 
-“This is CE341 Study Tutor for Water Resources at Taibah University. It helps students read the original lecture slides, practice questions, take quizzes, and track their results. The website runs locally without an AI subscription or internet service.”
+## 1:30–2:45 — Guided Practice
+Select Chapter 1, Introduction to Open Channel Flow. At the first question choose “A free surface exposed to atmospheric pressure” and check it. At the second question show the hint, intentionally select the equal-area distractor and check it. Explain why Q is conserved while area/velocity may change. At question 3 enter 6 m³/s and show the Q = AV calculation, units and tolerance. Use Previous/Next to show that checked answers remain saved.
 
-Point out the navy-and-teal navigation, available lecture units and saved progress totals.
+## 2:45–4:35 — Quiz Mode
+Point out that the topic selector includes Lesson 0, Chapters 1–8 and Groundwater 9/9B. Select Chapter 1 and begin its 14-question quiz. No hints or correct answers appear during assessment. Complete and submit the quiz to show its score and explanations. Use the rehearsal key below, not a claim that answers were independently approved by the instructor.
 
-## 0:35–1:35 — Course Library
+## 4:35–5:35 — Dashboard
+“Each chapter now shows its latest answered practice round or submitted quiz. Earlier quiz attempts are still available below. The recommendation uses these latest topic results.”
 
-Open **Course Library**, then **Chapter 3: Uniform Flow → View Lecture**.
+If the only work is the Chapter 1 practice above followed by a 14/14 Chapter 1 quiz, the dashboard latest Chapter 1 result is 14 correct and 0 incorrect at 100%, rather than adding the earlier three practice answers. Show a saved quiz review and the recommended next topic. Results for other chapters, if present, also contribute to the summary.
 
-“These are the original instructor slides, not generated summaries. Uniform Flow contains 35 pages. I can change the page, zoom, rotate and download the original PDF.”
+## 5:35–6:25 — Reopen and conclude
+Record the dashboard values. Close and reopen the same browser profile at the same website origin (leave or restart the local server if using localhost). Show that saved quiz history and current topic results remain. Present this as an actual test only after doing it.
 
-Scroll through the stacked slides, then enter page 9 to show Manning’s equation. Select Full screen, change zoom, return to Fit width, and press Esc to exit full screen. Point out the original source and page count. Briefly mention that Lesson 0, Chapters 1–8 and Groundwater A/B are included. Different original versions are kept under their relevant chapters.
+“AI assisted development and question drafting. The submitted question bank records all sources and AI labels. Calculations were checked automatically, and independent instructor review remains pending.”
 
-## 1:35–2:25 — Correct Guided Practice answer
-
-Open **Guided Practice** and select **1. Introduction to Open Channel Flow**. At Question 1 choose **A free surface exposed to atmospheric pressure** and select **Check answer**.
-
-“The answer is correct. The site explains the concept and shows the source PDF page. It saves this checked answer once; revisiting it does not add another attempt.”
-
-## 2:25–3:15 — Hint and incorrect answer
-
-Select **Next question**. Show the hint. For the continuity question intentionally choose an option asserting equal cross-sectional areas, then select **Check answer**.
-
-“This answer is incorrect. The feedback identifies the correct answer and explains that discharge is conserved, while areas, depths and velocities may change. A wrong answer helps identify a topic to review.”
-
-Select Previous and Next to show saved responses.
-
-## 3:15–3:45 — Numerical checking
-
-Move to Question 3, the discharge problem with A = 3 m² and V = 2 m/s. Enter **6**, then Check answer.
-
-“The site checks numerical values using the displayed units and tolerance. Here Q = A times V = 6 cubic metres per second. It shows the calculation steps.”
-
-## 3:45–4:35 — Quiz Mode
-
-Open **Quiz Mode**, select **Introduction to Open Channel Flow**, and Start quiz. Complete all ten questions; demonstrate that answers are graded after the whole quiz is submitted.
-
-For this demonstration, correct answers in order are: free surface; Q₁ = Q₂; **6**; properties do not change with time; **6**; prismatic; α = β = 1; **16.991** kPa; **1.795** m; **3.378** kN/m. Submit all answers.
-
-“The quiz score and explanations are shown together. The full attempt is saved, and I can review it again from My Progress.”
-
-## 4:35–5:35 — Learning dashboard
-
-Open **My Progress**. Show total attempts, correct and incorrect answers, accuracy, per-chapter results and saved quiz history. If starting with no history, the sequence above gives **13 attempts, 12 correct, 1 incorrect, 92% accuracy** after a 10/10 quiz.
-
-“The recommendation comes from actual saved results. The site recommends reviewing a practiced chapter below 80% accuracy; otherwise it suggests an unattempted chapter. The strongest and weakest topics use saved chapter accuracy.”
-
-Point out the recommended next topic, then show Review results for the saved quiz. Reviewing does not change the totals.
-
-## 5:35–6:20 — Close and reopen
-
-Write down the dashboard totals. Close the demo browser completely, reopen the same normal browser profile, and return to **http://localhost:8341/#dashboard**. Leave the local server running; if you stop it, restart it with Start-local.cmd before reopening.
-
-“The totals and quiz history are still here because progress is stored in localStorage on this device. I can also export a JSON backup.”
-
-Show the same counts, then export a backup if useful.
-
-## 6:20–6:45 — Honest closing statement
-
-“Each question identifies its source and whether it was AI-drafted or revised from the original bank. Numerical answers were recalculated in QA. Instructor review is still required. All supplied lecture files are included. The separate project handout was not available during development, so its exact requirements still need to be checked.”
-
-If the handout has since been supplied and reviewed, replace the last sentence only with the verified outcome. Do not claim an unperformed review.
-
-For the reviewed bank, select New practice round before demonstrating. Preview Source remains removed. Practice and quizzes both use the same 50-question bank, ten questions per Chapter 1–5. Removed topics remain available for lecture reading; incompatible old drafts are safely archived.
-
-This 50-question edition keeps ten questions in each selected quiz. Adjust the rehearsal timing for the four additional answers; the exact current keys and source pages are in QUESTION_BANK.md.
+## Chapter 1 rehearsal key (current option text / numerical value)
+1. A free surface exposed to atmospheric pressure
+2. Q₁ = Q₂
+3. 6 m³/s (tolerance ±0.01)
+4. Flow properties at a fixed section do not change with time
+5. 6 m/s (tolerance ±0.01)
+6. Prismatic
+7. α = 1 and β = 1
+8. 16.991418 kPa (tolerance ±0.02)
+9. 1.795158 m (tolerance ±0.005)
+10. 3.37825 kN/m (tolerance ±0.01)
+11. 1.08 m (tolerance ±0.0054)
+12. 1.25 dimensionless (tolerance ±0.00625)
+13. Mobile-boundary channel
+14. -4 kN (tolerance ±0.02)
