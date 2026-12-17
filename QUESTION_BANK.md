@@ -29,10 +29,10 @@ References below identify actual original lecture files and PDF page positions s
 
 A city needs reliable drinking water, wastewater removal and flood protection. Which combination best matches the lecture scope of water resources engineering?
 
-1. Water supply only; wastewater and floods are outside the field
+1. Water supply and irrigation only, with wastewater and flood management outside the field
 2. Water supply, removal of used water and management of excess water
-3. Water quality analysis only, with no constructed facilities
-4. Flood forecasting only, with no planning or management
+3. Flood protection and drainage only, with no resource-supply planning
+4. Water-quality testing only, without planning or managing water facilities
 
 **Correct answer: option 2 — Water supply, removal of used water and management of excess water**
 
@@ -49,10 +49,10 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 
 Which investigation most directly fits the lecture definition of hydrology?
 
-1. Sizing structural reinforcement without considering any water process
-2. Studying only the chemical composition of ocean salts
+1. Studying pipe and channel capacity while excluding the natural water cycle
+2. Studying water chemistry alone while excluding movement and storage
 3. Studying how water moves, is distributed and changes quality within the water cycle
-4. Studying rainfall alone while excluding storage and water quality
+4. Studying rainfall measurements alone while excluding storage and water quality
 
 **Correct answer: option 3 — Studying how water moves, is distributed and changes quality within the water cycle**
 
@@ -69,9 +69,9 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 
 A reservoir study predicts both inflow hydrographs and stored water volume. Why are both quantities relevant to hydrological engineering?
 
-1. Only flow is relevant; storage is outside hydrology
-2. Only storage is relevant; flow is purely structural engineering
-3. Neither is relevant unless the reservoir water is saline
+1. Only transfer rates are relevant; stored water is excluded
+2. Only stored volume is relevant; inflow timing has no role
+3. Flow and storage are alternatives that cannot appear in the same hydrologic study
 4. The specialty is concerned with both the flow and the storage of water
 
 **Correct answer: option 4 — The specialty is concerned with both the flow and the storage of water**
@@ -1876,9 +1876,9 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 Why is a recording rain gauge preferable to a non-recording totalizer when developing a storm hyetograph?
 
 1. It provides time-resolved information needed to obtain rainfall intensity
-2. It eliminates all spatial variation of rainfall over a catchment
-3. It directly measures catchment runoff instead of rain
-4. It measures total annual groundwater recharge without a model
+2. It automatically converts point rainfall into catchment-average precipitation
+3. It makes a storm total sufficient to determine the time pattern without recording times
+4. It directly supplies the catchment runoff hydrograph without accounting for abstractions
 
 **Correct answer: option 1 — It provides time-resolved information needed to obtain rainfall intensity**
 
@@ -2090,9 +2090,9 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 What does a lysimeter study estimate using a soil-and-plant tank and a measured water balance?
 
 1. Evapotranspiration of the soil-vegetation system
-2. The return period of an annual rainfall extreme
-3. The bed slope of an open channel
-4. The hydraulic-jump sequent-depth ratio
+2. Evaporation from an exposed water pan alone
+3. Rainfall depth collected by an isolated rain gauge
+4. Ponded infiltration capacity alone, with no plant-water balance
 
 **Correct answer: option 1 — Evapotranspiration of the soil-vegetation system**
 
@@ -2308,9 +2308,9 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 Why can a permeable sand-and-gravel formation be an aquifer in the lecture classification?
 
 1. It can both contain water and transmit it in economically useful amounts
-2. It must contain no pores
-3. It stores water but cannot transmit any water
-4. It must have identical behavior to solid unfractured granite
+2. It can store water but transmits effectively none of it
+3. It transmits only negligible quantities despite containing water
+4. Its classification depends only on total porosity, irrespective of transmission
 
 **Correct answer: option 1 — It can both contain water and transmit it in economically useful amounts**
 
@@ -2327,10 +2327,10 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 
 Which upper boundary distinguishes a typical unconfined aquifer from a confined aquifer in the lecture diagrams?
 
-1. The unconfined aquifer must have a hydraulic head of zero
+1. Its upper saturated boundary must coincide with the ground surface
 2. The unconfined aquifer has a water table rather than an overlying confining layer
-3. The unconfined aquifer contains only unsaturated pores
-4. The unconfined aquifer must have no lower geological boundary
+3. Its upper boundary is the impermeable layer forming the aquifer base
+4. Its upper boundary is always a piezometric surface above ground level
 
 **Correct answer: option 2 — The unconfined aquifer has a water table rather than an overlying confining layer**
 
@@ -2347,10 +2347,10 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 
 A local low-permeability lens holds a saturated body above the main regional water table. Which term describes it?
 
-1. Confined aquifer solely because any water is present
-2. Aquifuge
+1. The main regional unconfined aquifer itself
+2. A regional confined aquifer beneath the main water table
 3. Perched aquifer
-4. Main regional water table itself
+4. A completely impervious formation that cannot contain the observed groundwater
 
 **Correct answer: option 3 — Perched aquifer**
 
@@ -2509,9 +2509,9 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 
 The lecture defines Darcy (discharge) velocity as Q/A. Which area is A?
 
-1. Only the pore-flow area, with no solid portion
-2. The square of piezometric head
-3. Only the external surface area of the well casing
+1. Only the connected pore-flow area, with the solid portion excluded
+2. The total horizontal recharge area of the catchment
+3. The wetted external surface area of the well casing
 4. The representative total cross-sectional area of the porous medium
 
 **Correct answer: option 4 — The representative total cross-sectional area of the porous medium**
@@ -2530,9 +2530,9 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 Why is the piezometric level commonly treated as the total energy line in the lecture groundwater-flow model?
 
 1. Groundwater velocities are small, making velocity head negligible
-2. Pressure head is always zero below ground
-3. Elevation head is absent in all aquifers
-4. The hydraulic gradient must be zero during flow
+2. Pressure head can be omitted from every confined-aquifer balance
+3. Elevation head can be omitted whenever the medium is saturated
+4. A nonzero Darcy discharge requires zero total hydraulic gradient
 
 **Correct answer: option 1 — Groundwater velocities are small, making velocity head negligible**
 
@@ -2549,10 +2549,10 @@ AI-assisted review of cited original lecture text/rendered slides on 2026-12-17;
 
 For K > 0, what does the minus sign in v = −K dH/dl indicate?
 
-1. Hydraulic conductivity must be negative
+1. Hydraulic conductivity itself must be negative
 2. Flow is directed toward decreasing hydraulic head
-3. Flow must always be vertically upward
-4. Velocity is independent of head gradient
+3. Flow must always be vertically downward, even against the head gradient
+4. Flow follows decreasing pressure alone, irrespective of elevation head
 
 **Correct answer: option 2 — Flow is directed toward decreasing hydraulic head**
 

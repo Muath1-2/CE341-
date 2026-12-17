@@ -1802,10 +1802,10 @@
     "learningObjective": "Scope of water resources engineering",
     "type": "choice",
     "options": [
-      "Water supply only; wastewater and floods are outside the field",
+      "Water supply and irrigation only, with wastewater and flood management outside the field",
       "Water supply, removal of used water and management of excess water",
-      "Water quality analysis only, with no constructed facilities",
-      "Flood forecasting only, with no planning or management"
+      "Flood protection and drainage only, with no resource-supply planning",
+      "Water-quality testing only, without planning or managing water facilities"
     ],
     "answer": 1,
     "unit": "",
@@ -1836,10 +1836,10 @@
     "learningObjective": "Hydrology definition and scope",
     "type": "choice",
     "options": [
-      "Sizing structural reinforcement without considering any water process",
-      "Studying only the chemical composition of ocean salts",
+      "Studying pipe and channel capacity while excluding the natural water cycle",
+      "Studying water chemistry alone while excluding movement and storage",
       "Studying how water moves, is distributed and changes quality within the water cycle",
-      "Studying rainfall alone while excluding storage and water quality"
+      "Studying rainfall measurements alone while excluding storage and water quality"
     ],
     "answer": 2,
     "unit": "",
@@ -1870,9 +1870,9 @@
     "learningObjective": "Flow and storage",
     "type": "choice",
     "options": [
-      "Only flow is relevant; storage is outside hydrology",
-      "Only storage is relevant; flow is purely structural engineering",
-      "Neither is relevant unless the reservoir water is saline",
+      "Only transfer rates are relevant; stored water is excluded",
+      "Only stored volume is relevant; inflow timing has no role",
+      "Flow and storage are alternatives that cannot appear in the same hydrologic study",
       "The specialty is concerned with both the flow and the storage of water"
     ],
     "answer": 3,
@@ -3619,9 +3619,9 @@
     "type": "choice",
     "options": [
       "It provides time-resolved information needed to obtain rainfall intensity",
-      "It eliminates all spatial variation of rainfall over a catchment",
-      "It directly measures catchment runoff instead of rain",
-      "It measures total annual groundwater recharge without a model"
+      "It automatically converts point rainfall into catchment-average precipitation",
+      "It makes a storm total sufficient to determine the time pattern without recording times",
+      "It directly supplies the catchment runoff hydrograph without accounting for abstractions"
     ],
     "answer": 0,
     "unit": "",
@@ -4039,9 +4039,9 @@
     "type": "choice",
     "options": [
       "Evapotranspiration of the soil-vegetation system",
-      "The return period of an annual rainfall extreme",
-      "The bed slope of an open channel",
-      "The hydraulic-jump sequent-depth ratio"
+      "Evaporation from an exposed water pan alone",
+      "Rainfall depth collected by an isolated rain gauge",
+      "Ponded infiltration capacity alone, with no plant-water balance"
     ],
     "answer": 0,
     "unit": "",
@@ -4480,9 +4480,9 @@
     "type": "choice",
     "options": [
       "It can both contain water and transmit it in economically useful amounts",
-      "It must contain no pores",
-      "It stores water but cannot transmit any water",
-      "It must have identical behavior to solid unfractured granite"
+      "It can store water but transmits effectively none of it",
+      "It transmits only negligible quantities despite containing water",
+      "Its classification depends only on total porosity, irrespective of transmission"
     ],
     "answer": 0,
     "unit": "",
@@ -4515,10 +4515,10 @@
     "learningObjective": "Aquifer confinement",
     "type": "choice",
     "options": [
-      "The unconfined aquifer must have a hydraulic head of zero",
+      "Its upper saturated boundary must coincide with the ground surface",
       "The unconfined aquifer has a water table rather than an overlying confining layer",
-      "The unconfined aquifer contains only unsaturated pores",
-      "The unconfined aquifer must have no lower geological boundary"
+      "Its upper boundary is the impermeable layer forming the aquifer base",
+      "Its upper boundary is always a piezometric surface above ground level"
     ],
     "answer": 1,
     "unit": "",
@@ -4549,10 +4549,10 @@
     "learningObjective": "Perched groundwater",
     "type": "choice",
     "options": [
-      "Confined aquifer solely because any water is present",
-      "Aquifuge",
+      "The main regional unconfined aquifer itself",
+      "A regional confined aquifer beneath the main water table",
       "Perched aquifer",
-      "Main regional water table itself"
+      "A completely impervious formation that cannot contain the observed groundwater"
     ],
     "answer": 2,
     "unit": "",
@@ -4862,9 +4862,9 @@
     "learningObjective": "Darcy velocity definition",
     "type": "choice",
     "options": [
-      "Only the pore-flow area, with no solid portion",
-      "The square of piezometric head",
-      "Only the external surface area of the well casing",
+      "Only the connected pore-flow area, with the solid portion excluded",
+      "The total horizontal recharge area of the catchment",
+      "The wetted external surface area of the well casing",
       "The representative total cross-sectional area of the porous medium"
     ],
     "answer": 3,
@@ -4898,9 +4898,9 @@
     "type": "choice",
     "options": [
       "Groundwater velocities are small, making velocity head negligible",
-      "Pressure head is always zero below ground",
-      "Elevation head is absent in all aquifers",
-      "The hydraulic gradient must be zero during flow"
+      "Pressure head can be omitted from every confined-aquifer balance",
+      "Elevation head can be omitted whenever the medium is saturated",
+      "A nonzero Darcy discharge requires zero total hydraulic gradient"
     ],
     "answer": 0,
     "unit": "",
@@ -4932,10 +4932,10 @@
     "learningObjective": "Darcy sign convention",
     "type": "choice",
     "options": [
-      "Hydraulic conductivity must be negative",
+      "Hydraulic conductivity itself must be negative",
       "Flow is directed toward decreasing hydraulic head",
-      "Flow must always be vertically upward",
-      "Velocity is independent of head gradient"
+      "Flow must always be vertically downward, even against the head gradient",
+      "Flow follows decreasing pressure alone, irrespective of elevation head"
     ],
     "answer": 1,
     "unit": "",
